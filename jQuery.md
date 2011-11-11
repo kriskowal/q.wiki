@@ -14,15 +14,15 @@ jQuery, chaining functions usually return the ``this`` object of the
 call so you can build up lots of handlers on a single object.  With
 promises, though, it is far more common that you will only need to set
 up handlers on the promise once.  ``pipe`` is far more useful for
-modeling ``return``, ``try``, and ``catch`` asynchronously.  All of Q’s
-methods on promises return a new promise, not ``this``.  The new promise
-gets resolved with the return value of either the fulfillment handler or
-the error handler.  Only one of these functions will be called, and each
-function can only return a value or throw an exception.  If a callback
-throws an exception, the promise gets rejected.  If a callback returns a
-promise, it gets “piped” or “forwarded”, allowing the returned promise
-to make progress without necessarily being “fully resolved” the same
-turn.
+modeling ``return``, ``try``, ``catch``, and ``finally`` asynchronously.
+All of Q’s methods on promises return a new promise, not ``this``.  The
+new promise gets resolved with the return value of either the
+fulfillment handler or the error handler.  Only one of these functions
+will be called, and each function can only return a value or throw an
+exception.  If a callback throws an exception, the promise gets
+rejected.  If a callback returns a promise, it gets “piped” or
+“forwarded”, allowing the returned promise to make progress without
+necessarily being “fully resolved” the same turn.
 
 This is an example from jQuery on how to call a chain of
 asynchronous functions, feeding the result of each step into the next.
@@ -206,6 +206,7 @@ than to take back.
 ## Progress
 
 Q does not presently support progress notification.
+
 
 ## Context
 
