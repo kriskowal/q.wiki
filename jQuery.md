@@ -42,7 +42,7 @@ We’re using ``Q.when`` in this case to convert jQuery’s promise into a
 Q promise.
 
 ```javascript
-Q.when($.ajax(url, {dataType: "json}))
+Q.when($.ajax(url, {dataType: "json"}))
 .then(function (data) {
     return Q.when($.ajax(url2, {data: {user: data.userId}}));
 })
