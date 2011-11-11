@@ -1,4 +1,3 @@
-
 There’s an interesting thing about error handling with promises: it is
 easy to isolate error sources.  Consider the following anti-pattern.  It is
 common for a programmer to capture more exceptions than they intend.
@@ -35,7 +34,7 @@ handler applies only to the given promise and does not catch an exception
 thrown in the fulfillment handler.
 
 ```javascript
-var processed = Q.callfunction (json) {
+var processed = Q.call(function (json) {
     return JSON.parse(json);
 })
 .then(function (info) {
