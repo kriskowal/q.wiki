@@ -356,7 +356,7 @@ Q.ncall(FS.readFile, FS, "foo.txt")
 
 
 
-### Q.enqueue(callback Function)
+### Q.nextTick(callback Function)
 
 Calls ``callback`` in a future turn.
 
