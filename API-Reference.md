@@ -161,6 +161,10 @@ respective promise, or rejects when the first promise is
 rejected.
 
 
+### promiseForArray.spread(fulfilled_variadic, rejected_opt) — Q.spread(promise, fulfilled_variadic, rejected_opt)
+
+Like ``then``/``when``, but "spreads" the array into a variadic value handler. If any of the promises in the array are rejected, the rejection handler is called with the first of them. Useful especially in conjunction with ``all``.
+
 ### Q.defer()
 
 Returns a "deferred" object with a:
