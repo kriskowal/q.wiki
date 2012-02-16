@@ -46,23 +46,22 @@ THIS IS COOL
 
 -   You can set up an entire chain of causes and effects in the
     duration of a single event and be guaranteed that any invariants
-    in your lexical scope will not...vary.
+    in your lexical scope will not ... vary.
 -   You can both receive a promise from a sketchy API and return a
     promise to some other sketchy API and, as long as you trust this
     module, all of these guarantees are still provided.
 -   You can use when to compose promises in a variety of ways, for
-    example:
+    example intersection:
 
-INTERSECTION
-
-    function and(a, b) {
-        return Q.when(a, function (a) {
-            return Q.when(b, function (b) {
-                // ...
-            });
-        })
-    }
-
+```javascript
+function and(a, b) {
+    return Q.when(a, function (a) {
+        return Q.when(b, function (b) {
+            // ...
+        });
+    })
+}
+```
 
 ### promise.fail(callback()) — Q.fail(promise, callback())
 
@@ -204,7 +203,7 @@ to a Node function.
 
 THIS IS COOL
 
-The Deferred separates the promise part from the resolver
+Deferreds separate the promise part from the resolver
 part. So:
 
 -   You can give the promise to any number of consumers and
@@ -217,18 +216,17 @@ part. So:
 -   You can give the resolver to any number of producers and
     whoever resolves the promise first wins.  Furthermore,
     none of the producers can observe that they lost unless
-    you give them the promise part too.
+    you give them the promise part too. This allows a "union"
+    abstraction like so:
 
-
-UNION
-
-    function or(a, b) {
-        var union = Q.defer();
-        Q.when(a, union.resolve);
-        Q.when(b, union.resolve);
-        return union.promise;
-    }
-
+```javascript
+function or(a, b) {
+    var union = Q.defer();
+    Q.when(a, union.resolve);
+    Q.when(b, union.resolve);
+    return union.promise;
+}
+```
 
 ### Q.resolve(value)
 
@@ -246,30 +244,36 @@ given reason.
 This is useful for conditionally forwarding a rejection
 through an errback.
 
-    Q.when(API.getPromise(), function (value) {
-        return doSomething(value);
-    }, function (reason) {
-        if (API.stillPossible()) {
-            return API.tryAgain();
-        } else {
-            return Q.reject(reason);
-        }
-    })
+```javascript
+Q.when(API.getPromise(), function (value) {
+    return doSomething(value);
+}, function (reason) {
+    if (API.stillPossible()) {
+        return API.tryAgain();
+    } else {
+        return Q.reject(reason);
+    }
+})
+```
 
 Unconditionally forwarding a rejection is equivalent to
-omitting an errback on a when call.
+omitting an errback on a when call. That is,
 
-    Q.when(API.getPromise(), function (value) {
-        return doSomething(value);
-    }, function (reason) {
-        return Q.reject(reason);
-    })
+```javascript
+Q.when(API.getPromise(), function (value) {
+    return doSomething(value);
+}, function (reason) {
+    return Q.reject(reason);
+})
+```
 
-Simplifies to:
+simplifies to:
 
-    Q.when(API.getPromise(), function (value) {
-        return doSomething(value);
-    })
+```javascript
+Q.when(API.getPromise(), function (value) {
+    return doSomething(value);
+})
+```
 
 
 ### Q.isPromise(value)
