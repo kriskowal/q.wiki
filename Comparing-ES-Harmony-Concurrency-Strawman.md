@@ -1,5 +1,7 @@
 Mark Miller and Kris Kowal (yours truly) are frequently experimenting and converging around Mark’s [Concurrency Strawman](http://wiki.ecmascript.org/doku.php?id=strawman:concurrency) for a future version of the ECMAScript specification. This is an analysis of the present (March 2012) differences between Q and the standard proposal.
 
+-   High order bit: This Q implementation reflects nearly every “static” ``Q.*(promise, …)`` function as an equivalent ``promise.*(…)`` method.  The only difference is that the static varieties *always* coerce the promise: values to fulfilled promises, thenables to wrapped promises, promiseSendables stay the same.  I realize as I’m writing this that I should unconditionally wrap the given promise to guarantee the interface of the returned object, even in the face of malice.  Giving promiseSendables a pass is a hazard. 
+
 -   **Resolve:** Q does not support the proposed ``Q()`` function.  The proposed behavior is equivalent to the present ``Q.resolve()`` as proposed by @domenic and the legacy (still supported) ``Q.ref()`` as implemented in the original Waterken ``ref_send`` on which Q is based.  This ``Q`` implementation provides ``call`` and ``apply`` methods for sending messages to promised functions. These would conflict with ``call`` and ``apply`` on the ``Function.prototype``.
 
 -   **Reject:** The ``Q.reject(error)`` function is implemented as proposed. I may eventually restrict the domain of the error to exception objects, or at least restrict strings, so that I can make some stronger guarantees to error handlers.
