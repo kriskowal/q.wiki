@@ -1,6 +1,6 @@
 Mark Miller and Kris Kowal (yours truly) are frequently experimenting and converging around Mark’s [Concurrency Strawman](http://wiki.ecmascript.org/doku.php?id=strawman:concurrency) for a future version of the ECMAScript specification. This is an analysis of the present (March 2012) differences between Q and the standard proposal.
 
--   **Resolve:** Q does not support the proposed ``Q()`` function.  The proposed behavior is equivalent to the present ``Q.resolve()`` as proposed by @denicola and the legacy (still supported) ``Q.ref()`` as implemented in the original Waterken ``ref_send`` on which Q is based.  This ``Q`` implementation provides ``call`` and ``apply`` methods for sending messages to promised functions. These would conflict with ``call`` and ``apply`` on the ``Function.prototype``.
+-   **Resolve:** Q does not support the proposed ``Q()`` function.  The proposed behavior is equivalent to the present ``Q.resolve()`` as proposed by @domenic and the legacy (still supported) ``Q.ref()`` as implemented in the original Waterken ``ref_send`` on which Q is based.  This ``Q`` implementation provides ``call`` and ``apply`` methods for sending messages to promised functions. These would conflict with ``call`` and ``apply`` on the ``Function.prototype``.
 
 -   **Reject:** The ``Q.reject(error)`` function is implemented as proposed. I may eventually restrict the domain of the error to exception objects, or at least restrict strings, so that I can make some stronger guarantees to error handlers.
 
