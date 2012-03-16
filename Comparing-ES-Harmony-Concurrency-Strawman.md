@@ -1,4 +1,4 @@
-Mark Miller, Kris Kowal (yours truly) are continuously experimenting and converging around Mark’s [Concurrency Strawman](http://wiki.ecmascript.org/doku.php?id=strawman:concurrency) for a future version of the ECMAScript specification. This is an analysis of the present (March 2012) differences between Q and the standard proposal.
+Mark Miller and Kris Kowal (yours truly) are frequently experimenting and converging around Mark’s [Concurrency Strawman](http://wiki.ecmascript.org/doku.php?id=strawman:concurrency) for a future version of the ECMAScript specification. This is an analysis of the present (March 2012) differences between Q and the standard proposal.
 
 -   **Resolve:** Q does not support the proposed ``Q()`` function.  The proposed behavior is equivalent to the present ``Q.resolve()`` as proposed by @denicola and the legacy ``Q.ref()`` as implemented in the original Waterken ``ref_send`` on which Q is based.  This ``Q`` implementation provides ``call`` and ``apply`` methods for sending messages to promised functions. These would conflict with ``call`` and ``apply`` on the ``Function.prototype``.
 
