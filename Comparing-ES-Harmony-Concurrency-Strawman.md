@@ -37,3 +37,4 @@ I have also begun experimenting with the following keyword aliases:
 -    ``finally`` for ``fin``
 -    ``catch`` for ``fail`` (``when(promise, void 0, callback)``)
 -    ``try`` for ``call`` (e.g., ``Q.try(f).catch(f).finally(f).end()``)
+-    ``delete`` for ``del``
