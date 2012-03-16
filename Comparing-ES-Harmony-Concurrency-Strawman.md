@@ -8,6 +8,14 @@ Mark Miller and Kris Kowal (yours truly) are frequently experimenting and conver
 
 -    **When/Then:** Q does support ``promise.when()`` in the interest of compatibility with this specification, but the ``promise.then()`` interface has won over the JavaScript community.  Q promises’ ``then`` method supports the CommonJS/A specification as proposed by Kris Zyp. ``Q.resolve(promise)`` is also able to “assimilate” other objects that have ``then`` methods as long as they are designed to call the given ``fulfilled`` or ``rejected`` functions; a property supported by Dojo promises and even the errant jQuery promises.  ``Q.resolve(promise)`` ignores the return-value of the ``then``, ensuring that the assimilated promise is in-fact a ``Q`` promise with all of the provided methods and behaviors.  I recall that a colleague of Mark Miller found a reason why the method should be named ``when`` instead of ``then``, but I do not recall the argument and it has not surfaced a problem in my practice.
 
+     The ``end`` function is implemented as specified, and also implemented as ``Q.end(promise)``.
+
+     In addition, this implementation provides some shorthands: ``promise.fail(errback)`` and ``promise.fin(finback)``.
+
+     The ``fail`` function is a shorthand for passing only an errback to ``then``.  I may add support for a default noop errback.  Presently, not providing an errback is the same as providing neither an errback nor a callback, which just forwards the resolution of the previous promise: which is to say it is an utterly useless pattern.
+
+    The ``finback`` receives no arguments, its fulfillment value is ignored — the resolution of the promise gets forwarded.  However, if the finback returns a promise, the resolution of that promise may delay the forwarding.  If the finback returns a promise that is eventually rejected, or if it throws an exception, the new error overrides the original resolution.
+
 -    **Get/Put/Post:** The ``get``, ``put``, and ``post`` are all implemented as proposed.  The proposed ``delete`` is called ``del`` in ``Q``, but experimentally aliased as ``delete``.
 
     The proposed ``promise.send`` is equivalent to the implemented ``promise.invoke``.  I have reserved ``promise.send`` for sending messages to promises, but I have not documented it and the signature may be some combination of ``operator``, ``resolve``, and variadic arguments, where operators are like ``"get"`` and ``"del"``. I may change the ``"when"`` operator to ``"then"`` and ``"del"`` to ``"delete"``.  I think there is some flexibility here still since it is only substantial to the protocol spoken between the Q and Q-Comm libraries.  My operator names differ from Tyler Close’s original Waterken ref_send in that they are all lower-case.
@@ -23,3 +31,9 @@ Mark Miller and Kris Kowal (yours truly) are frequently experimenting and conver
 -    **Remotes and Vats:** I have not implemented ``makeFar``, ``makeRemote``, ``race``, or ``join`` in this library.  I have left these to the purview of Q-Comm.  I would like to implement vats and ``where`` (or ``there`` to be consistent with ``then``) in WebWorkers and Node subprocesses uses ES5-Lab’s SES initializer.
 
 -    **Others:*** I also have not implemented ``memoize`` in this library since I do not want to entrain a ``WeakMap`` shim.
+
+I have also begun experimenting with the following keyword aliases:
+
+-    ``finally`` for ``fin``
+-    ``catch`` for ``fail`` (``when(promise, void 0, callback)``)
+-    ``try`` for ``call`` (e.g., ``Q.try(f).catch(f).finally(f).end()``)
