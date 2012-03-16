@@ -1,4 +1,3 @@
-
 Welcome! Q works well alongside jQuery’s promise system, but the
 patterns are a little bit different.
 
