@@ -317,7 +317,7 @@ Wraps a Node function so that it returns a promise instead
 of accepting a callback.
 
 ```javascript
-var readFile = FS.node(FS.readFile);
+var readFile = Q.node(FS.readFile);
 readFile("foo.txt")
 .then(function (text) {
 });
@@ -326,7 +326,7 @@ readFile("foo.txt")
 The ``this`` of the call gets forwarded.
 
 ```javascript
-var readFile = FS.node(FS.readFile);
+var readFile = Q.node(FS.readFile);
 FS.readFile.call(FS, "foo.txt")
 .then(function (text) {
 });
@@ -336,7 +336,7 @@ The ``node`` call can also be used to bind and partially
 apply.
 
 ```javascript
-var readFoo = FS.node(FS.readFile, FS, "foo.txt");
+var readFoo = Q.node(FS.readFile, FS, "foo.txt");
 readFoo()
 .then(function (text) {
 });
