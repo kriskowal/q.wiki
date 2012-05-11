@@ -5,3 +5,17 @@
 [Basic Chaining Example](https://gist.github.com/2431341), showing how promises compose. Also illustrates `Q.ncall` as an alternative to using deferreds when working with Node.
 
 [Promises in a UI Context](https://gist.github.com/1604916), a somewhat extensive and complicated "real world" example from @domenic's work at Barnes & Noble.com. Includes some helper functions to create alert/confirm/prompt dialogs that communicate their results via promises; adapts jQuery Ajax promises; and shows how to intercept and "re-throw" rejections at system boundaries.
+
+[Using Array.reduce to make your own Q.all](https://gist.github.com/593065). This doesn’t work as well as Q.all or Q.allResolved, but I found it very instructive in discovering how promises can be composed.
+
+[A very simplistic HTTP proxy](https://gist.github.com/593089)
+
+[A simplistic HTTP "queue" application](https://gist.github.com/593082) Where POST puts a request’s *actively streaming* body into the queue and GET pipes the request’s body to the response’s body.
+
+[How to adapt the XHR interface to an HTTP.read(url) that returns a Q](https://gist.github.com/593076)
+
+[Control flow emulating "break" out of a loop of promises](https://gist.github.com/593066)
+
+[Retry a some times with a delay between attempts](https://gist.github.com/593052)
+
+[Old Narwhal code that illustrates functional composition of promises](https://gist.github.com/293354) But definitely would not run today without some modifications.
