@@ -1,0 +1,1 @@
+[Q + Mongoose](https://gist.github.com/2660323), as an example of adapting Node code. Based on [this Stack Overflow question](http://stackoverflow.com/questions/10545087/how-to-use-module-q-to-refactoring-mongoose-code/).
