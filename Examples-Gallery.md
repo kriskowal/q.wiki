@@ -1,5 +1,7 @@
 [Q + Mongoose](https://gist.github.com/2660323), as an example of adapting Node code. Based on [this Stack Overflow question](http://stackoverflow.com/questions/10545087/how-to-use-module-q-to-refactoring-mongoose-code/).
 
+[Q + node_redis](https://gist.github.com/2884566), as an example of adapting the node_redis operations to Q (Coffeescript)
+
 [Flickr API Experiments](https://gist.github.com/2626708), as an example of adapting jQuery Ajax promises for a JSONP API. Uses deferreds, the `get` utility, `Q.all`, and chaining.
 
 [Basic Chaining Example](https://gist.github.com/2431341), showing how promises compose. Also illustrates `Q.ncall` as an alternative to using deferreds when working with Node.
