@@ -21,3 +21,5 @@
 [Retry a some times with a delay between attempts](https://gist.github.com/593052)
 
 [Old Narwhal code that illustrates functional composition of promises](https://gist.github.com/293354) But definitely would not run today without some modifications.
+
+[XMLHttpRequest wrapped into a promise](https://gist.github.com/3099268)
