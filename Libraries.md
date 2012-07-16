@@ -6,8 +6,8 @@ There are many libraries that consume or provide promises. Here is a list of som
     Extends the [Chai](http://chaijs.com/) assertion library with assertions about promises.
 -   [Dynamo as Promised](https://github.com/domenic/dynamo-as-promised/)
     Promise-based interface to Amazon's DynamoDB
--   [jaque](https://github.com/kriskowal/jaque)
-    promising HTTP server, JSGI middleware
+-   [Jaque](https://github.com/kriskowal/jaque)
+    Promising HTTP server, JSGI middleware
 -   [Mocha as Promised](https://github.com/domenic/mocha-as-promised)
     Adds promise support to the Mocha test runner
 -   [q-fs](https://github.com/kriskowal/q-fs)
