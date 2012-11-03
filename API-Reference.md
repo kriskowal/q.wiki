@@ -327,7 +327,7 @@ The ``this`` of the call gets forwarded.
 
 ```javascript
 var readFile = Q.node(FS.readFile);
-FS.readFile.call(FS, "foo.txt")
+readFile.call(FS, "foo.txt")
 .then(function (text) {
 });
 ```
