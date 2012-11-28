@@ -10,12 +10,10 @@ There are many libraries that consume or provide promises. Here is a list of som
     Promising HTTP server, JSGI middleware
 -   [Mocha as Promised](https://github.com/domenic/mocha-as-promised)
     Adds promise support to the Mocha test runner
--   [q-fs](https://github.com/kriskowal/q-fs)
-    File system
--   [q-http](https://github.com/kriskowal/q-http)
-    HTTP client and server
--   [q-comm](https://github.com/kriskowal/q-comm)
-    Remote objects
+-   [q-io](https://github.com/kriskowal/q-io)
+    I/O related Q utility funcitons: file system and HTTP client/server
+-   [q-connection](https://github.com/kriskowal/q-connection)
+    Communicate with remote objects via promises
 -   [QEJS](https://github.com/jepso/QEJS)
     Adds promises to EJS templating.
 
