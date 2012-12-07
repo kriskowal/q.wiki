@@ -95,7 +95,7 @@ and transformed into rejections, exceptions are easy to
 accidentally silently ignore.  It is furthermore non-trivial
 to get those exceptions reported since the obvious way to do
 this is to use ``when`` to register a rejection callback,
-where ``throw`` would just get consumed again.  ``end``
+where ``throw`` would just get consumed again.  ``done``
 arranges for the error to be thrown in a future turn of the
 event loop, so it won't be caught; it will cause the
 exception to emit a browser's ``onerror`` event or NodeJS's
