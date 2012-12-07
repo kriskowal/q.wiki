@@ -83,7 +83,7 @@ deleting an unneeded key from an object. The callback
 receives no arguments.
 
 
-### promise.end() — Q.end(value)
+### promise.done() — Q.done(value)
 
 Accepts a promise and returns ``undefined``, to terminate a
 chain of promises at the end of a program.  If the promise
