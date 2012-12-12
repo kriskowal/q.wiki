@@ -12,6 +12,8 @@ There are many libraries that consume or provide promises. Here is a list of som
     I/O related Q utility funcitons: file system and HTTP client/server/middleware
 -   [Q-Connection](https://github.com/kriskowal/q-connection)
     Communicate with remote objects via promises
+-   [Qx](https://github.com/SLaks/Qx)
+    A set of utility methods for working with promises of arrays of promises
 -   [Joey](https://github.com/montagejs/joey) HTTP route configuration based on Q-IO.
 -   [QEJS](https://github.com/jepso/QEJS)
     Adds promises to EJS templating.
