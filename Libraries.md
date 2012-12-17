@@ -18,4 +18,4 @@ There are many libraries that consume or provide promises. Here is a list of som
 -   [QEJS](https://github.com/jepso/QEJS)
     Adds promises to EJS templating.
 
-[Many other projects](http://search.npmjs.org/#/q) in npm use Q internally or provide Q promises.
+[Many other projects](https://npmjs.org/browse/depended/q) in npm use Q internally or provide Q promises.
