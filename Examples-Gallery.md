@@ -23,3 +23,5 @@
 [Old Narwhal code that illustrates functional composition of promises](https://gist.github.com/293354) But definitely would not run today without some modifications.
 
 [XMLHttpRequest wrapped into a promise](https://gist.github.com/3099268)
+
+[Concurrent Promises using `allResolved`, `spread` and `all`](https://github.com/basicallydan/q-examples/blob/master/wait-for-multiple-promises.js)
