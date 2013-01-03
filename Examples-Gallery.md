@@ -24,4 +24,4 @@
 
 [XMLHttpRequest wrapped into a promise](https://gist.github.com/3099268)
 
-[Concurrent Promises using `allResolved`, `spread` and `all`](https://github.com/basicallydan/q-examples/blob/master/wait-for-multiple-promises.js)
+[Concurrent Promises using `allResolved`, `spread` and `all`](https://github.com/basicallydan/q-examples/blob/master/wait-for-multiple-promises.js). Shows how one would go about having a bunch of functions that can execute together while another waits before executing, and how this could be done at the beginning of a chain, or during a chain. Plus, shows those concurrent promises piping through their values to the next function in the chain, together.
