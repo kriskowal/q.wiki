@@ -104,20 +104,23 @@ exception to emit a browser's ``onerror`` event or NodeJS's
 
 ### promise.get(name) — Q.get(object, name)
 
-Returns a promise for the named property of an object,
-albeit a promise for an object.
+Returns a promise for the named property of an object.  The
+"object" argument may be a promise for the object or the
+object itself.
 
 
 ### promise.put(name, value) — Q.put(object, name, value)
 
-Returns a promise to set the named property of an object,
-albeit a promise, to the given value.
+Returns a promise to set the named property of an object.  The
+"object" argument may be a promise for the object or the
+object itself.
 
 
 ### promise.del(name) — Q.del(object, name)
 
-Returns a promise to delete the named property of an object,
-albeit a promise.
+Returns a promise to delete the named property of an object.  The
+"object" argument may be a promise for the object or the
+object itself.
 
 
 ### promise.post(name, arguments) — Q.post(object, name, arguments)
