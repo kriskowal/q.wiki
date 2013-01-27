@@ -3,7 +3,7 @@
 Most promise methods have "static" counterparts on the main `Q` object, which
 will accept either a promise or a non-promise, and in the latter case create
 a fulfilled promise first. For example, `Q.when(5, onFulfilled)` is equivalent
-to `Q.resolve(5).then(onFulfilled)`. All others have static counterparts that
+to `Q(5).then(onFulfilled)`. All others have static counterparts that
 are named the same as the promise method.
 
 ### Core Promise Methods
@@ -337,7 +337,7 @@ progress with that value. That is, any `onProgress` handlers registered with
 value.
 
 
-### Q.resolve(value)
+### Q(value)
 
 If `value` is a promise, returns the promise.
 
@@ -499,11 +499,10 @@ should be set to `0`.
 
 ## Custom Messaging API (Advanced)
 
-The `Q.resolve` promise constructor establishes the basic API for performing
-operations on objects: "get", "put", "del", "post", "apply", and "keys". This
-set of "operators" can be extended by creating promises that respond to messages
-with other operator names, and by sending corresponding messages to those
-promises.
+The `Q` promise constructor establishes the basic API for performing operations
+on objects: "get", "put", "del", "post", "apply", and "keys". This set of
+"operators" can be extended by creating promises that respond to messages with
+other operator names, and by sending corresponding messages to those promises.
 
 ### Q.makePromise(handlers, fallback, valueOf, exception)
 
