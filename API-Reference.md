@@ -1,5 +1,4 @@
-
-# Promise Methods
+## Promise Methods
 
 Most promise methods have "static" counterparts on the main `Q` object, which
 will accept either a promise or a non-promise, and in the latter case create
@@ -7,26 +6,26 @@ a fulfilled promise first. For example, `Q.when(5, onFulfilled)` is equivalent
 to `Q.resolve(5).then(onFulfilled)`. All others have static counterparts that
 are named the same as the promise method.
 
-## Core Promise Methods
+### Core Promise Methods
 
-### promise.then(onFulfilled, onRejected, onProgress)
+#### promise.then(onFulfilled, onRejected, onProgress)
 
 The `then` method from the [Promises/A+ specification][], with an additional
 progress handler.
 
 [Promises/A+ specification]: http://promises-aplus.github.com/promises-spec/
 
-### promise.catch(onRejected)
+#### promise.catch(onRejected)
 
 _Alias:_ `promise.fail`
 
 A sugar method, equivalent to `promise.then(undefined, onRejected)`.
 
-### promise.progress(onProgress)
+#### promise.progress(onProgress)
 
 A sugar method, equivalent to `promise.then(undefined, undefined, onProgress)`.
 
-### promise.finally(callback)
+#### promise.finally(callback)
 
 _Alias:_ `promise.fin`
 
@@ -41,7 +40,7 @@ fulfillment value or rejection reason as `promise`. However, if `callback`
 returns a promise, the resolution of the returned promise will be delayed until
 the promise returned from `callback` is finished.
 
-### promise.done(onFulfilled, onRejected, onProgress)
+#### promise.done(onFulfilled, onRejected, onProgress)
 
 Much like `then`, but with different behavior around unhandled rejection. If
 there is an unhandled rejection, either because `promise` is rejected and no
@@ -60,9 +59,9 @@ Exceptions thrown by `done` will have long stack traces, if
 `Q.longStackJumpLimit` is set to a positive value. If `Q.onerror` is set,
 exceptions will be delivered there instead of thrown in a future turn.
 
-## Promise-for-Object Methods
+### Promise-for-Object Methods
 
-### promise.get(propertyName)
+#### promise.get(propertyName)
 
 Returns a promise to get the named property of an object. Essentially equivalent
 to
@@ -73,7 +72,7 @@ promise.then(function (o) {
 });
 ```
 
-### promise.set(propertyName, value)
+#### promise.set(propertyName, value)
 
 Returns a promise to set the named property of an object. Essentially equivalent
 to
@@ -84,7 +83,7 @@ promise.then(function (o) {
 });
 ```
 
-### promise.delete(propertyName)
+#### promise.delete(propertyName)
 
 _Alias:_ `promise.del`
 
@@ -97,7 +96,7 @@ promise.then(function (o) {
 });
 ```
 
-### promise.post(methodName, args)
+#### promise.post(methodName, args)
 
 Returns a promise for the result of calling the named method of an object with
 the given array of arguments. The object itself is `this` in the function, just
@@ -109,7 +108,7 @@ promise.then(function (o) {
 });
 ```
 
-### promise.invoke(methodName, ...args)
+#### promise.invoke(methodName, ...args)
 
 _Alias:_ `promise.send`
 
@@ -117,7 +116,7 @@ Returns a promise for the result of calling the named method of an object with
 the given variadic arguments. The object itself is `this` in the function, just
 like a synchronous method call.
 
-### promise.keys()
+#### promise.keys()
 
 Returns a promise for an array of the property names of an object. Essentially
 equivalent to
@@ -128,9 +127,9 @@ promise.then(function (o) {
 });
 ```
 
-## Promise-for-Function Methods
+### Promise-for-Function Methods
 
-### promise.fbind(...args)
+#### promise.fbind(...args)
 
 Returns a new function that calls a function asynchronously with the given
 variadic arguments, and returns a promise. Notably, any synchronous return
@@ -156,7 +155,7 @@ var getUserData = Q.fbind(function (userName) {
 });
 ```
 
-### promise.fapply(args)
+#### promise.fapply(args)
 
 Returns a promise for the result of calling a function, with the given array of
 arguments. Essentially equivalent to
@@ -170,16 +169,16 @@ promise.then(function (f) {
 Note that this will result in the same return value/thrown exception translation
 as explained above for `fbind`.
 
-### promise.fcall(...args)
+#### promise.fcall(...args)
 
 Returns a promise for the result of calling a function, with the given variadic
 arguments. Has the same return value/thrown exception translation as explained
 above for `fbind`.
 
 
-## Promise-for-Array Methods
+### Promise-for-Array Methods
 
-### promise.all()
+#### promise.all()
 
 Returns a promise that is fulfilled with an array containing the fulfillment
 value of each promise, or is rejected with the same rejection reason as the
@@ -195,7 +194,7 @@ Q.all([saveToDisk(), saveToCloud()]).done(function () {
 });
 ```
 
-### promise.allResolved()
+#### promise.allResolved()
 
 Returns a promise that is fulfilled with an array containing the same promises
 as in the original array, but only after all the original promises have been
@@ -215,7 +214,7 @@ Q.allResolved([saveToDisk(), saveToCloud()]).spread(function (disk, cloud) {
 It can further be combined with the state-inspection methods to see what the
 fulfillment value or rejection reason of each promise was.
 
-### promise.spread(onFulfilled, onRejected)
+#### promise.spread(onFulfilled, onRejected)
 
 Like `then`, but "spreads" the array into a variadic fulfillment handler. If any
 of the promises in the array are rejected, instead calls `onRejected` with the
@@ -229,15 +228,15 @@ Q.all([getFromDisk(), getFromCloud()]).spread(function (diskVal, cloudVal) {
 }).done();
 ```
 
-## Utility Methods
+### Utility Methods
 
-### promise.timeout(ms)
+#### promise.timeout(ms)
 
 Returns a promise that will have the same result as `promise`, except that if
 `promise` is not fulfilled or rejected before `ms` milliseconds, the returned
 promise will be rejected with an `Error` saying that the operation timed out.
 
-### promise.delay(ms)
+#### promise.delay(ms)
 
 Returns a promise that will have the same result as `promise`, but will only be
 fulfilled or rejected after at least `ms` milliseconds have passed.
@@ -248,38 +247,38 @@ This method can be used in its static form as a slightly-nicer `setTimeout`:
 Q.delay(150).then(doSomething);
 ```
 
-## State Inspection Methods
+### State Inspection Methods
 
-### promise.isFulfilled()
+#### promise.isFulfilled()
 
 Returns whether a given promise is in the fulfilled state. When the static
 version is used on non-promises, the result is always `true`.
 
-### promise.isRejected()
+#### promise.isRejected()
 
 Returns whether a given promise is in the rejected state. When the static
 version is used on non-promises, the result is always `false`.
 
-### promise.isPending()
+#### promise.isPending()
 
 Returns whether a given promise is in the pending state. When the static version
 is used on non-promises, the result is always `false`.
 
-### promise.valueOf()
+#### promise.valueOf()
 
 If the promise is in the fulfilled state, returns the promise's fulfillment
 value. If the promise is pending and waiting on another promise to complete,
 returns that promise. If the promise is pending and not waiting on another
 promise, or is rejected, simply returns the promise back.
 
-### promise.valueOf().exception
+#### promise.valueOf().exception
 
 If the promise is rejected, this property will be present (i.e. `"exception" in
 promise.valueOf()` will be true) and contain the rejection reason.
 
-# Promise Creation
+## Promise Creation
 
-## Q.defer()
+### Q.defer()
 
 Returns a "deferred" object with a:
 
@@ -311,7 +310,7 @@ part. So:
   promise first wins. Furthermore, none of the producers can observe that they
   lost unless you give them the promise part too.
 
-### deferred.resolve(value)
+#### deferred.resolve(value)
 
 Calling `resolve` with a pending promise causes `promise` to wait on the passed
 promise, becoming fulfilled with its fulfillment value or rejected with its
@@ -326,11 +325,11 @@ the passed promise's fulfillment value.
 Calling `resolve` with a non-promise value causes `promise` to be fulfilled with
 that value.
 
-### deferred.reject(reason)
+#### deferred.reject(reason)
 
 Calling `reject` with a reason causes `promise` to be rejected with that reason.
 
-### deferred.notify(value)
+#### deferred.notify(value)
 
 Calling `notify` with a value causes `promise` to be notified of
 progress with that value. That is, any `onProgress` handlers registered with
@@ -338,17 +337,17 @@ progress with that value. That is, any `onProgress` handlers registered with
 value.
 
 
-## Q.resolve(value)
+### Q.resolve(value)
 
 If `value` is a promise, returns the promise.
 
 If `value` is not a promise, returns a promise that is fulfilled with `value`.
 
-## Q.reject(reason)
+### Q.reject(reason)
 
 Returns a promise that is rejected with `reason`.
 
-## Q.promise(factory)
+### Q.promise(factory)
 
 Synchronously calls `factory(resolve, reject, notify)` and returns a promise
 whose state is controlled by the functions passed to `factory`. This is an
@@ -358,7 +357,7 @@ concept, but without introducing another conceptual entity.
 If `factory` throws an exception, the returned promise will be rejected with
 that thrown exception as the rejection reason.
 
-# Interfacing with Node.js Callbacks
+## Interfacing with Node.js Callbacks
 
 Q provides a number of functions for interfacing with Node.js style
 `(err, result)` callback APIs.
@@ -374,7 +373,7 @@ array as the promise's fulfillment value when doing the translation.
 
 [cpef]: http://nodejs.org/api/child_process.html#child_process_child_process_execfile_file_args_options_callback
 
-## Q.nfbind(callback, ...args)
+### Q.nfbind(callback, ...args)
 
 Creates a promise-returning function from a Node.js-style function, optionally
 binding it with the given variadic arguments. An example:
@@ -387,7 +386,7 @@ readFile("foo.txt", "utf-8").done(function (text) {
 });
 ```
 
-## Q.nfapply(callback, args)
+### Q.nfapply(callback, args)
 
 Calls a Node.js-style function with the given array of arguments, returning a
 promise that is fulfilled if the Node.js function calls back with a result, or
@@ -399,7 +398,7 @@ Q.nfapply(FS.readFile, ["foo.txt", "utf-8"]).done(function (text) {
 });
 ```
 
-## Q.nfcall(func, ...args)
+### Q.nfcall(func, ...args)
 
 Calls a Node.js-style function with the given variadic arguments, returning a
 promise that is fulfilled if the Node.js function calls back with a result, or
@@ -411,7 +410,7 @@ Q.nfcall(FS.readFile, "foo.txt", "utf-8").done(function (text) {
 });
 ```
 
-## Q.npost(object, methodName, args)
+### Q.npost(object, methodName, args)
 
 Calls a Node.js-style method with the given arguments array, returning a promise
 that is fulfilled if the method calls back with a result, or rejected if it
@@ -422,7 +421,7 @@ Q.npost(redisClient, ["get", "user:1:id"]).done(function (user) {
 });
 ```
 
-## Q.ninvoke(object, methodName, ...args)
+### Q.ninvoke(object, methodName, ...args)
 
 _Alias:_ `Q.nsend`
 
@@ -435,7 +434,7 @@ Q.npost(redisClient, "get", "user:1:id").done(function (user) {
 });
 ```
 
-## promise.nodeify(callback)
+### promise.nodeify(callback)
 
 If `callback` is a function, assumes it's a Node.js-style callback, and calls it
 as either `callback(rejectionReason)` when/if `promise` becomes rejected, or
@@ -455,20 +454,20 @@ function createUser(userName, userData, callback) {
 }
 ```
 
-## deferred.makeNodeResolver()
+### deferred.makeNodeResolver()
 
 Returns a function suitable for passing to a Node.js API. That is, it has a
 signature `(err, result)` and will reject `promise` with `err` if `err` is
 given, or fulfill it with `result` if that is given.
 
 
-# Other
+## Other
 
-## Q.isPromise(value)
+### Q.isPromise(value)
 
 Returns whether the given value is a Q promise.
 
-## Q.async(generatorFunction)
+### Q.async(generatorFunction)
 
 This is an experimental tool for converting a generator function into a deferred
 function.  This has the potential of reducing nested callbacks in engines that
@@ -476,18 +475,18 @@ support `yield`. See [the generators example][] for further information.
 
 [the generators example]: https://github.com/kriskowal/q/tree/master/examples/async-generators
 
-## Q.nextTick(callback)
+### Q.nextTick(callback)
 
 Calls `callback` in a future turn of the event loop.
 
-## Q.onerror
+### Q.onerror
 
 A settable property that will intercept any uncaught errors that would otherwise
 be thrown in the next tick of the event loop, usually as a result of `done`.
 Can be useful for getting the full stack trace of an error in browsers, which is
 not usually possible with `window.onerror`.
 
-## Q.longStackJumpLimit
+### Q.longStackJumpLimit
 
 A settable property that lets you specify how many "stack jumps" should be
 tracked in asynchronous operations, so that if an uncaught error is thrown by
@@ -498,7 +497,7 @@ As of this writing, the default value is `1`, and setting it higher does not
 work yet. If you are using Q in performance- or memory-sensitive situations, it
 should be set to `0`.
 
-# Custom Messaging API (Advanced)
+## Custom Messaging API (Advanced)
 
 The `Q.resolve` promise constructor establishes the basic API for performing
 operations on objects: "get", "put", "del", "post", "apply", and "keys". This
@@ -506,7 +505,7 @@ set of "operators" can be extended by creating promises that respond to messages
 with other operator names, and by sending corresponding messages to those
 promises.
 
-## Q.makePromise(handlers, fallback, valueOf, exception)
+### Q.makePromise(handlers, fallback, valueOf, exception)
 
 Creates a stand-alone promise that responds to messages. These messages have an
 operator like "when", "get", "put", and "post", corresponding to each of the
@@ -526,7 +525,7 @@ the same turn of the event loop. For example, resolved promises return their
 resolution value and rejections return an object that is recognized by
 `isRejected`.
 
-## promise.dispatch(operator, args)
+### promise.dispatch(operator, args)
 
 Sends an arbitrary message to a promise, with the given array of arguments.
 
