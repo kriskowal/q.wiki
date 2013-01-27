@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 # Promise Methods
 
 Most promise methods have "static" counterparts on the main `Q` object, which
