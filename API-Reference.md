@@ -1,413 +1,538 @@
-Reference
-=========
+[[_TOC_]]
 
-### promise.then(fulfilled_opt, rejected_opt) — Q.when(value, fulfilled_opt, rejected_opt)
+# Promise Methods
 
-Arranges for ``fulfilled`` to be called:
+Most promise methods have "static" counterparts on the main `Q` object, which
+will accept either a promise or a non-promise, and in the latter case create
+a fulfilled promise first. For example, `Q.when(5, onFulfilled)` is equivalent
+to `Q.resolve(5).then(onFulfilled)`. All others have static counterparts that
+are named the same as the promise method.
 
--   with the value as its sole argument
--   in a future turn of the event loop
--   if and when the value is or becomes a fully resolved
+## Core Promise Methods
 
-Arranges for ``rejected`` to be called:
+### promise.then(onFulfilled, onRejected, onProgress)
 
--   with a value respresenting the reason why the object will
-    never be resolved, typically an ``Error`` object.
--   in a future turn of the event loop
--   if the value is a promise and
-    -   if and when the promise is rejected
+The `then` method from the [Promises/A+ specification][], with an additional
+progress handler.
 
-Returns a promise:
+[Promises/A+ specification]: http://promises-aplus.github.com/promises-spec/
 
--   that will resolve to the value returned by either of the
-    callbacks, if either of those functions are called, or
--   that will be rejected if the value is rejected and no
-    ``rejected`` callback is provided, thus forwarding
-    rejections by default.
+### promise.catch(onRejected)
 
-The value may be truly __any__ value.  It can be a function.
-It can be a promise.
+_Alias:_ `promise.fail`
 
-Either callback may be falsy, in which case it will not be
-called.
+A sugar method, equivalent to `promise.then(undefined, onRejected)`.
 
-Guarantees:
+### promise.progress(onProgress)
 
--   ``fulfilled`` will not be called before when returns.
--   ``rejected`` will not be called before when returns.
--   ``fulfilled`` will not be called more than once.
--   ``rejected`` will not be called more than once.
--   If ``fulfilled`` is called, ``rejected`` will never be called.
--   If ``rejected`` is called, ``fulfilled`` will never be called.
--   If a promise is never resolved, neither callback will
-    ever be called.
+A sugar method, equivalent to `promise.then(undefined, undefined, onProgress)`.
 
-THIS IS COOL
+### promise.finally(callback)
 
--   You can set up an entire chain of causes and effects in the
-    duration of a single event and be guaranteed that any invariants
-    in your lexical scope will not ... vary.
--   You can both receive a promise from a sketchy API and return a
-    promise to some other sketchy API and, as long as you trust this
-    module, all of these guarantees are still provided.
--   You can use when to compose promises in a variety of ways, for
-    example intersection:
+_Alias:_ `promise.fin`
 
-```javascript
-function and(a, b) {
-    return Q.when(a, function (a) {
-        return Q.when(b, function (b) {
-            // ...
-        });
-    })
-}
+Like a `finally` clause, allows you to observe either the fulfillment or
+rejection of a promise, but to do so without modifying the final value. This is
+useful for collecting resources regardless of whether a job succeeded, like
+closing a database connection, shutting a server down, or deleting an unneeded
+key from an object.
+
+`finally` returns a promise, which will become resolved with the same
+fulfillment value or rejection reason as `promise`. However, if `callback`
+returns a promise, the resolution of the returned promise will be delayed until
+the promise returned from `callback` is finished.
+
+### promise.done(onFulfilled, onRejected, onProgress)
+
+Much like `then`, but with different behavior around unhandled rejection. If
+there is an unhandled rejection, either because `promise` is rejected and no
+`onRejected` callback was provided, or because `onFulfilled` or `onRejected`
+threw an error or returned a rejected promise, the resulting rejection reason
+is thrown as an exception in a future turn of the event loop.
+
+This method should be used to terminate chains of promises. Since exceptions
+thrown in `then` callbacks are consumed and transformed into rejections,
+exceptions are easy to accidentally, silently ignore. By arranging for the
+exception to be thrown in a future turn of the event loop, so that it won't be
+caught, it causes an `onerror` event on the browser `window`, or an
+`uncaughtException` event on Node.js's `process` object.
+
+Exceptions thrown by `done` will have long stack traces, if
+`Q.longStackJumpLimit` is set to a positive value. If `Q.onerror` is set,
+exceptions will be delivered there instead of thrown in a future turn.
+
+## Promise-for-Object Methods
+
+### promise.get(propertyName)
+
+Returns a promise to get the named property of an object. Essentially equivalent
+to
+
+```js
+promise.then(function (o) {
+    return o[propertyName];
+});
 ```
 
-### promise.fail(callback()) — Q.fail(promise, callback())
+### promise.set(propertyName, value)
 
-Accepts a promise and captures rejection with the callback,
-giving the callback an opportunity to recover from the
-failure.  If the promise gets rejected, the return value of
-the callback resolves the returned promise.  Otherwise, the
-fulfillment gets forwarded.
+Returns a promise to set the named property of an object. Essentially equivalent
+to
+
+```js
+promise.then(function (o) {
+    o[propertyName] = value;
+});
+```
+
+### promise.delete(propertyName)
+
+_Alias:_ `promise.del`
+
+Returns a promise to delete the named property of an object. Essentially
+equivalent to
+
+```js
+promise.then(function (o) {
+    delete o[propertyName];
+});
+```
+
+### promise.post(methodName, args)
+
+Returns a promise for the result of calling the named method of an object with
+the given array of arguments. The object itself is `this` in the function, just
+like a synchronous method call. Essentially equivalent to
+
+```js
+promise.then(function (o) {
+    return o[methodName].apply(o, args);
+});
+```
+
+### promise.invoke(methodName, ...args)
+
+_Alias:_ `promise.send`
+
+Returns a promise for the result of calling the named method of an object with
+the given variadic arguments. The object itself is `this` in the function, just
+like a synchronous method call.
+
+### promise.keys()
+
+Returns a promise for an array of the property names of an object. Essentially
+equivalent to
+
+```js
+promise.then(function (o) {
+    return Object.keys(o);
+});
+```
+
+## Promise-for-Function Methods
+
+### promise.fbind(...args)
+
+Returns a new function that calls a function asynchronously with the given
+variadic arguments, and returns a promise. Notably, any synchronous return
+values or thrown exceptions are transformed, respectively, into fulfillment
+values or rejection reasons for the promise returned by this new function.
+
+This method is especially useful in its static form for wrapping functions to
+ensure that they are always asynchronous, and that any thrown exceptions
+(intentional or accidental) are appropriately transformed into a returned
+rejected promise. For example:
+
+```js
+var getUserData = Q.fbind(function (userName) {
+    if (!userName) {
+        throw new Error("userName must be truthy!");
+    }
+
+    if (localCache.has(userName)) {
+        return localCache.get(userName);
+    }
+
+    return getUserFromCloud(userName);
+});
+```
+
+### promise.fapply(args)
+
+Returns a promise for the result of calling a function, with the given array of
+arguments. Essentially equivalent to
+
+```js
+promise.then(function (f) {
+    return f.apply(undefined, args);
+});
+```
+
+Note that this will result in the same return value/thrown exception translation
+as explained above for `fbind`.
+
+### promise.fcall(...args)
+
+Returns a promise for the result of calling a function, with the given variadic
+arguments. Has the same return value/thrown exception translation as explained
+above for `fbind`.
 
 
-### promise.fin(callback()) — Q.fin(promise, callback())
+## Promise-for-Array Methods
 
-Like a ``finally`` clause, allows you to observe either the
-fulfillment or rejection of a callback, but to do so without
-modifying the final value.  This is useful for collecting
-resources regardless of whether a job succeeded, like
-closing a database connection, shutting a server down, or
-deleting an unneeded key from an object. The callback 
-receives no arguments.
+### promise.all()
 
+Returns a promise that is fulfilled with an array containing the fulfillment
+value of each promise, or is rejected with the same rejection reason as the
+first promise to be rejected.
 
-### promise.done() — Q.done(value)
+This method is often used in its static form on arrays of promises, in order to
+execute a number of operations concurrently and be notified when they all
+succeed. For example:
 
-Accepts a promise and returns ``undefined``, to terminate a
-chain of promises at the end of a program.  If the promise
-is rejected, throws it as an exception in a future turn of
-the event loop.
+```js
+Q.all([saveToDisk(), saveToCloud()]).done(function () {
+    console.log("Data saved!");
+});
+```
 
-Since exceptions thrown in ``when`` callbacks are consumed
-and transformed into rejections, exceptions are easy to
-accidentally silently ignore.  It is furthermore non-trivial
-to get those exceptions reported since the obvious way to do
-this is to use ``when`` to register a rejection callback,
-where ``throw`` would just get consumed again.  ``done``
-arranges for the error to be thrown in a future turn of the
-event loop, so it won't be caught; it will cause the
-exception to emit a browser's ``onerror`` event or NodeJS's
-``process`` ``"uncaughtException"``.
+### promise.allResolved()
 
+Returns a promise that is fulfilled with an array containing the same promises
+as in the original array, but only after all the original promises have been
+resolved.
 
-### promise.get(name) — Q.get(object, name)
+This method is often used in its static form on arrays of promises, in order to
+executed a number of operations concurrently and be notified when they all
+finish, regardless of success or failure. For example:
 
-Returns a promise for the named property of an object.  The
-"object" argument may be a promise for the object or the
-object itself.
+```js
+Q.allResolved([saveToDisk(), saveToCloud()]).spread(function (disk, cloud) {
+    console.log("saved to disk:", disk.isFulfilled());
+    console.log("saved to cloud:", cloud.isFulfilled());
+}).done();
+```
 
+It can further be combined with the state-inspection methods to see what the
+fulfillment value or rejection reason of each promise was.
 
-### promise.put(name, value) — Q.put(object, name, value)
+### promise.spread(onFulfilled, onRejected)
 
-Returns a promise to set the named property of an object.  The
-"object" argument may be a promise for the object or the
-object itself.
+Like `then`, but "spreads" the array into a variadic fulfillment handler. If any
+of the promises in the array are rejected, instead calls `onRejected` with the
+first rejected promise's rejection reason.
 
+This is especially useful in conjunction with `all`, for example:
 
-### promise.del(name) — Q.del(object, name)
+```js
+Q.all([getFromDisk(), getFromCloud()]).spread(function (diskVal, cloudVal) {
+    assert(diskVal === cloudVal);
+}).done();
+```
 
-Returns a promise to delete the named property of an object.  The
-"object" argument may be a promise for the object or the
-object itself.
+## Utility Methods
 
+### promise.timeout(ms)
 
-### promise.post(name, arguments) — Q.post(object, name, arguments)
+Returns a promise that will have the same result as `promise`, except that if
+`promise` is not fulfilled or rejected before `ms` milliseconds, the returned
+promise will be rejected with an `Error` saying that the operation timed out.
 
-Returns a promise to call the named function property of an
-eventually fulfilled object with the given array of
-arguments.  The object itself is ``this`` in the function.
+### promise.delay(ms)
 
+Returns a promise that will have the same result as `promise`, but will only be
+fulfilled or rejected after at least `ms` milliseconds have passed.
 
-### promise.invoke(name, ...arguments) — Q.invoke(object, name, ...arguments)
+This method can be used in its static form as a slightly-nicer `setTimeout`:
 
-Returns a promise to call the named function property of an
-eventually fulfilled object with the given variadic
-arguments.  The object itself is ``this`` in the function.
+```js
+Q.delay(150).then(doSomething);
+```
 
+## State Inspection Methods
 
-### promise.keys() — Q.keys(object)
+### promise.isFulfilled()
 
-Returns a promise for an array of the property names of the
-eventually fulfilled object.
+Returns whether a given promise is in the fulfilled state. When the static
+version is used on non-promises, the result is always `true`.
 
+### promise.isRejected()
 
-### promiseForFunction.apply(this, arguments) — Q.apply(function, this, arguments)
+Returns whether a given promise is in the rejected state. When the static
+version is used on non-promises, the result is always `false`.
 
-Returns a promise for the result of calling an eventually
-fulfilled function, with the given values for the ``this``
-and ``arguments`` array in that function.
+### promise.isPending()
 
+Returns whether a given promise is in the pending state. When the static version
+is used on non-promises, the result is always `false`.
 
-### promiseForFunction.call(this, ...arguments) — Q.call(function, this, ...arguments)
+### promise.valueOf()
 
-Returns a promise for the result of eventually calling the
-fulfilled function, with the given context and variadic
-arguments.
+If the promise is in the fulfilled state, returns the promise's fulfillment
+value. If the promise is pending and waiting on another promise to complete,
+returns that promise. If the promise is pending and not waiting on another
+promise, or is rejected, simply returns the promise back.
 
+### promise.valueOf().exception
 
-### promiseForArrayOfPromises.all() — Q.all([...promises])
+If the promise is rejected, this property will be present (i.e. `"exception" in
+promise.valueOf()` will be true) and contain the rejection reason.
 
-Returns a promise for an array of the fulfillment of each
-respective promise, or rejects when the first promise is
-rejected.
+# Promise Creation
 
-
-### promiseForArray.spread(fulfilled_variadic, rejected_opt) — Q.spread(promise, fulfilled_variadic, rejected_opt)
-
-Like ``then``/``when``, but "spreads" the array into a variadic value handler. If any of the promises in the array are rejected, the rejection handler is called with the first of them. Useful especially in conjunction with ``all``.
-
-### Q.defer()
+## Q.defer()
 
 Returns a "deferred" object with a:
 
--   ``promise`` property
--   ``resolve(value)`` function
--   ``reject(reason)`` function
--   ``node()`` function
+- `promise` property
+- `resolve(value)` method
+- `reject(reason)` method
+- `notify(value)` method
+- `makeNodeResolver()` method
 
-The promise is suitable for passing as a value to the
-``when`` function, among others.
+The `resolve` and `reject` methods control the state of the `promise` property,
+which you can hand out to others while keeping the authority to modify its state
+to yourself. The `notify` method is for progress notification, and the
+`makeNodeResolver` method is for interfacing with Node.js (see below).
 
-Calling resolve with a promise notifies all observers that
-they must now wait for that promise to resolve.
+In all cases where a promise is resolved (i.e. either fulfilled or rejected),
+the resolution is permanent and cannot be reset. Attempting to call `resolve`,
+`reject`, or `notify` if `promise` is already resolved will be a no-op.
 
-Calling resolve with a rejected promise notifies all
-observers that the promise will never be fully resolved with
-the rejection reason.  This forwards through the the chain
-of ``when`` calls and their returned promises until it
-reaches a ``when`` call that has a ``rejected`` callback.
-
-Calling resolve with a fully resolved value notifies all
-observers that they may proceed with that value in a future
-turn.  This forwards through the ``fulfilled`` chain of any
-pending ``when`` calls.
-
-Calling ``reject`` with a reason is equivalent to resolving
-with a rejection.
-
-In all cases where the resolution of a promise is set,
-(promise, rejection, value) the resolution is permanent and
-cannot be reset.  All future observers of the resolution of
-the promise will be notified of the resolved value, so it is
-safe to call ``when`` on a promise regardless of whether it
-has been or will be resolved.
-
-Calling ``node()`` returns a callback suitable for passing
-to a Node function.
-
-
-THIS IS COOL
-
-Deferreds separate the promise part from the resolver
+Deferreds are cool because they separate the promise part from the resolver
 part. So:
 
--   You can give the promise to any number of consumers and
-    all of them will observe the resolution independently.
-    Because the capability of observing a promise is
-    separated from the capability of resolving the promise,
-    none of the recipients of the promise have the ability
-    to "trick" other recipients with misinformation.
+- You can give the promise to any number of consumers and all of them will
+  observe the resolution independently. Because the capability of observing a
+  promise is separated from the capability of resolving the promise, none of the
+  recipients of the promise have the ability to "trick" other recipients with
+  misinformation (or indeed interfere with them in any way).
 
--   You can give the resolver to any number of producers and
-    whoever resolves the promise first wins.  Furthermore,
-    none of the producers can observe that they lost unless
-    you give them the promise part too. This allows a "union"
-    abstraction like so:
+- You can give the resolver to any number of producers and whoever resolves the
+  promise first wins. Furthermore, none of the producers can observe that they
+  lost unless you give them the promise part too.
 
-```javascript
-function or(a, b) {
-    var union = Q.defer();
-    Q.when(a, union.resolve);
-    Q.when(b, union.resolve);
-    return union.promise;
+### deferred.resolve(value)
+
+Calling `resolve` with a pending promise causes `promise` to wait on the passed
+promise, becoming fulfilled with its fulfillment value or rejected with its
+rejection reason (or staying pending forever, if the passed promise does).
+
+Calling `resolve` with a rejected promise causes `promise` to be rejected with
+the passed promise's rejection reason.
+
+Calling `resolve` with a fulfilled promise causes `promise` to be fulfilled with
+the passed promise's fulfillment value.
+
+Calling `resolve` with a non-promise value causes `promise` to be fulfilled with
+that value.
+
+### deferred.reject(reason)
+
+Calling `reject` with a reason causes `promise` to be rejected with that reason.
+
+### deferred.notify(value)
+
+Calling `notify` with a value causes `promise` to be notified of
+progress with that value. That is, any `onProgress` handlers registered with
+`promise` or promises derived from `promise` will be called with the progress
+value.
+
+
+## Q.resolve(value)
+
+If `value` is a promise, returns the promise.
+
+If `value` is not a promise, returns a promise that is fulfilled with `value`.
+
+## Q.reject(reason)
+
+Returns a promise that is rejected with `reason`.
+
+## Q.promise(factory)
+
+Synchronously calls `factory(resolve, reject, notify)` and returns a promise
+whose state is controlled by the functions passed to `factory`. This is an
+alternative promise-creation API that has the same power as the deferred
+concept, but without introducing another conceptual entity.
+
+If `factory` throws an exception, the returned promise will be rejected with
+that thrown exception as the rejection reason.
+
+# Interfacing with Node.js Callbacks
+
+Q provides a number of functions for interfacing with Node.js style
+`(err, result)` callback APIs.
+
+Several of these are usually used in their static form, and thus listed here as
+such. Nevertheless, they also exist on each Q promise, in case you somehow have
+a promise for a Node.js-style function or for an object with Node.js-style
+methods.
+
+Note that if a Node.js-style API calls back with more than one non-error
+parameter (e.g. [`child_process.execFile`][cpef]), Q packages these into an
+array as the promise's fulfillment value when doing the translation.
+
+[cpef]: http://nodejs.org/api/child_process.html#child_process_child_process_execfile_file_args_options_callback
+
+## Q.nfbind(callback, ...args)
+
+Creates a promise-returning function from a Node.js-style function, optionally
+binding it with the given variadic arguments. An example:
+
+```js
+var readFile = Q.nfbind(FS.readFile);
+
+readFile("foo.txt", "utf-8").done(function (text) {
+
+});
+```
+
+## Q.nfapply(callback, args)
+
+Calls a Node.js-style function with the given array of arguments, returning a
+promise that is fulfilled if the Node.js function calls back with a result, or
+rejected if it calls back with an error (or throws one synchronously). An
+example:
+
+```js
+Q.nfapply(FS.readFile, ["foo.txt", "utf-8"]).done(function (text) {
+});
+```
+
+## Q.nfcall(func, ...args)
+
+Calls a Node.js-style function with the given variadic arguments, returning a
+promise that is fulfilled if the Node.js function calls back with a result, or
+rejected if it calls back with an error (or throws one synchronously). An
+example:
+
+```js
+Q.nfcall(FS.readFile, "foo.txt", "utf-8").done(function (text) {
+});
+```
+
+## Q.npost(object, methodName, args)
+
+Calls a Node.js-style method with the given arguments array, returning a promise
+that is fulfilled if the method calls back with a result, or rejected if it
+calls back with an error (or throws one synchronously). An example:
+
+```js
+Q.npost(redisClient, ["get", "user:1:id"]).done(function (user) {
+});
+```
+
+## Q.ninvoke(object, methodName, ...args)
+
+_Alias:_ `Q.nsend`
+
+Calls a Node.js-style method with the given variadic arguments, returning a
+promise that is fulfilled if the method calls back with a result, or rejected if
+it calls back with an error (or throws one synchronously). An example:
+
+```js
+Q.npost(redisClient, "get", "user:1:id").done(function (user) {
+});
+```
+
+## promise.nodeify(callback)
+
+If `callback` is a function, assumes it's a Node.js-style callback, and calls it
+as either `callback(rejectionReason)` when/if `promise` becomes rejected, or
+as `callback(null, fulfillmentValue)` when/if `promise` becomes fulfilled. If
+`callback` is not a function, simply returns `promise`.
+
+This method is useful for creating dual promise/callback APIs, i.e. APIs that
+return promises but also accept Node.js-style callbacks. For example:
+
+```js
+function createUser(userName, userData, callback) {
+    return database.ensureUserNameNotTaken(userName)
+    .then(function () {
+        database.saveUserData(userName, userData);
+    })
+    .nodeify(callback);
 }
 ```
 
-### Q.resolve(value)
+## deferred.makeNodeResolver()
 
-If value is a promise, returns the promise.
-
-If value is not a promise, returns a promise that has
-already been fulfilled with the given value.
-
-
-### Q.reject(reason)
-
-Returns a promise that has already been rejected with the
-given reason.
-
-This is useful for conditionally forwarding a rejection
-through an errback.
-
-```javascript
-Q.when(API.getPromise(), function (value) {
-    return doSomething(value);
-}, function (reason) {
-    if (API.stillPossible()) {
-        return API.tryAgain();
-    } else {
-        return Q.reject(reason);
-    }
-})
-```
-
-Unconditionally forwarding a rejection is equivalent to
-omitting an errback on a when call. That is,
-
-```javascript
-Q.when(API.getPromise(), function (value) {
-    return doSomething(value);
-}, function (reason) {
-    return Q.reject(reason);
-})
-```
-
-simplifies to:
-
-```javascript
-Q.when(API.getPromise(), function (value) {
-    return doSomething(value);
-})
-```
+Returns a function suitable for passing to a Node.js API. That is, it has a
+signature `(err, result)` and will reject `promise` with `err` if `err` is
+given, or fulfill it with `result` if that is given.
 
 
-### Q.isPromise(value)
+# Other
 
-Returns whether the given value is a promise.
+## Q.isPromise(value)
 
+Returns whether the given value is a Q promise.
 
-### promise.isResolved() — Q.isResolved(value)
+## Q.async(generatorFunction)
 
-Returns whether the given value is fulfilled or rejected.
-Non-promise values are equivalent to fulfilled promises.
+This is an experimental tool for converting a generator function into a deferred
+function.  This has the potential of reducing nested callbacks in engines that
+support `yield`. See [the generators example][] for further information.
 
+[the generators example]: https://github.com/kriskowal/q/tree/master/examples/async-generators
 
-### promise.isFulfilled() — Q.isFulfilled(value) 
+## Q.nextTick(callback)
 
-Returns whether the given value is fulfilled.  Non-promise
-values are equivalent to fulfilled promises.
+Calls `callback` in a future turn of the event loop.
 
+## Q.onerror
 
-### promise.isRejected() — Q.isRejected(value)
+A settable property that will intercept any uncaught errors that would otherwise
+be thrown in the next tick of the event loop, usually as a result of `done`.
+Can be useful for getting the full stack trace of an error in browsers, which is
+not usually possible with `window.onerror`.
 
-Returns whether the given value is a rejected promise.
+## Q.longStackJumpLimit
 
+A settable property that lets you specify how many "stack jumps" should be
+tracked in asynchronous operations, so that if an uncaught error is thrown by
+`done` or a rejection reason's `stack` property is inspected in a rejection
+callback, a long stack trace is produced.
 
-### Q.async(generatorFunction)
+As of this writing, the default value is `1`, and setting it higher does not
+work yet. If you are using Q in performance- or memory-sensitive situations, it
+should be set to `0`.
 
-This is an experimental tool for converting a generator
-function into a deferred function.  This has the potential
-of reducing nested callbacks in engines that support
-``yield``.  See ``examples/async-generators/README.md`` for
-further information.
+# Custom Messaging API (Advanced)
 
+The `Q.resolve` promise constructor establishes the basic API for performing
+operations on objects: "get", "put", "del", "post", "apply", and "keys". This
+set of "operators" can be extended by creating promises that respond to messages
+with other operator names, and by sending corresponding messages to those
+promises.
 
-### Q.node(nodeFunction)
+## Q.makePromise(handlers, fallback, valueOf, exception)
 
-Wraps a Node function so that it returns a promise instead
-of accepting a callback.
+Creates a stand-alone promise that responds to messages. These messages have an
+operator like "when", "get", "put", and "post", corresponding to each of the
+above functions for sending messages to promises.
 
-```javascript
-var readFile = Q.node(FS.readFile);
-readFile("foo.txt")
-.then(function (text) {
-});
-```
+`handlers` is an object with function properties corresponding to operators.
+When the made promise receives a message and a corresponding operator exists in
+the `handlers`, the function gets called with the variadic arguments sent to the
+promise.  If no `handlers` entry exists for that message, the `fallback`
+function is called with the operator and the subsequent variadic arguments.
+These functions return a promise for the eventual resolution of the promise
+returned by the message-sender. The default fallback returns a rejection.
 
-The ``this`` of the call gets forwarded.
+The `valueOf` function, if provided, overrides the `valueOf` function of the
+returned promise. This is useful for providing information about the promise in
+the same turn of the event loop. For example, resolved promises return their
+resolution value and rejections return an object that is recognized by
+`isRejected`.
 
-```javascript
-var readFile = Q.node(FS.readFile);
-readFile.call(FS, "foo.txt")
-.then(function (text) {
-});
-```
+## promise.dispatch(operator, args)
 
-The ``node`` call can also be used to bind and partially
-apply.
+Sends an arbitrary message to a promise, with the given array of arguments.
 
-```javascript
-var readFoo = Q.node(FS.readFile, FS, "foo.txt");
-readFoo()
-.then(function (text) {
-});
-```
-
-
-### Q.ncall(nodeFunction, thisp, ...args)
-
-Calls a Node function, returning a promise so you don’t have
-to pass a callback.
-
-```javascript
-Q.ncall(FS.readFile, FS, "foo.txt")
-.then(function (text) {
-});
-```
-
-
-
-### Q.nextTick(callback)
-
-Calls ``callback`` in a future turn.
-
-
-Advanced Reference
-------------------
-
-The ``resolve`` promise constructor establishes the basic API
-for performing operations on objects: "get", "put", "del",
-"post", "apply", and "keys".  This set of "operators" can be
-extended by creating promises that respond to messages with
-other operator names, and by sending corresponding messages
-to those promises.
-
-
-### Q.makePromise(handlers, fallback_opt, valueOf_opt)
-
-Creates a stand-alone promise that responds to messages.
-These messages have an operator like "when", "get", "put",
-and "post", corresponding to each of the above functions for
-sending messages to promises.
-
-The ``handlers`` are an object with function properties
-corresponding to operators.  When the made promise receives
-a message and a corresponding operator exists in the
-``handlers``, the function gets called with the variadic
-arguments sent to the promise.  If no ``handlers`` object
-exists, the ``fallback`` function is called with the operator,
-and the subsequent variadic arguments instead.  These
-functions return a promise for the eventual resolution of
-the promise returned by the message-sender.  The default
-fallback returns a rejection.
-
-The ``valueOf`` function, if provided, overrides the
-``valueOf`` function of the returned promise.  This is useful
-for providing information about the promise in the same turn
-of the event loop.  For example, resolved promises return
-their resolution value and rejections return an object that
-is recognized by ``isRejected``.
-
-
-### promise.send(operator, ...args) — Q.send(value, operator, ...args)
-
-Sends an arbitrary message to a promise.
-
-Care should be taken not to introduce control-flow hazards
-and security holes when forwarding messages to promises.
-The functions above, particularly ``when``, are carefully
-crafted to prevent a poorly crafted or malicious promise
-from breaking the invariants like not applying callbacks
-multiple times or in the same turn of the event loop.
+Care should be taken not to introduce control-flow hazards and security holes
+when forwarding messages to promises. The functions above, particularly `then`,
+are carefully crafted to prevent a poorly crafted or malicious promise from
+breaking the invariants like not applying callbacks multiple times or in the
+same turn of the event loop.
