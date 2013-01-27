@@ -1,3 +1,6 @@
+**As of jQuery 1.8, this document is obsolete. jQuery 1.8 revised `then` to return a promise. This will need to be updated.**
+
+
 Welcome! Q works well alongside jQuery’s promise system, but the
 patterns are a little bit different.
 
