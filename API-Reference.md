@@ -339,7 +339,9 @@ value.
 
 ### Q(value)
 
-If `value` is a promise, returns the promise.
+If `value` is a Q promise, returns the promise.
+
+If `value` is a promise from another library it is coerced into a Q promise (where possible).
 
 If `value` is not a promise, returns a promise that is fulfilled with `value`.
 
