@@ -171,10 +171,29 @@ as explained above for `fbind`.
 
 #### promise.fcall(...args)
 
+_Alias:_ `Q.try`
+
 Returns a promise for the result of calling a function, with the given variadic
 arguments. Has the same return value/thrown exception translation as explained
 above for `fbind`.
 
+In its static form, it is aliased as `Q.try`, since it has semantics similar to
+a synchronous `try` block (but handling both synchronous exceptions and
+asynchronous rejections). This allows code like
+
+```js
+Q
+.try(function () {
+    if (!cloud.isConnected()) {
+        throw new Error("The cloud is down!");
+    }
+
+    return syncToCloud();
+})
+.catch(function (error) {
+    console.error("Couldn't sync to the cloud", error);
+});
+```
 
 ### Promise-for-Array Methods
 
