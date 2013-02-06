@@ -178,8 +178,8 @@ arguments. Has the same return value/thrown exception translation as explained
 above for `fbind`.
 
 In its static form, it is aliased as `Q.try`, since it has semantics similar to
-a synchronous `try` block (but handling both synchronous exceptions and
-asynchronous rejections). This allows code like
+a `try` block (but handling both synchronous exceptions and asynchronous
+rejections). This allows code like
 
 ```js
 Q
