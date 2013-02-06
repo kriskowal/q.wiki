@@ -171,7 +171,7 @@ as explained above for `fbind`.
 
 #### promise.fcall(...args)
 
-_Alias:_ `Q.try`
+_Static Alias:_ `Q.try`
 
 Returns a promise for the result of calling a function, with the given variadic
 arguments. Has the same return value/thrown exception translation as explained
