@@ -184,7 +184,7 @@ rejections). This allows code like
 ```js
 Q
 .try(function () {
-    if (!cloud.isConnected()) {
+    if (!isConnectedToCloud()) {
         throw new Error("The cloud is down!");
     }
 
