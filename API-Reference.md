@@ -257,10 +257,22 @@ promise will be rejected with an `Error` saying that the operation timed out.
 
 #### promise.delay(ms)
 
+_Static Version:_ See `Q.delay` below
+
 Returns a promise that will have the same result as `promise`, but will only be
 fulfilled or rejected after at least `ms` milliseconds have passed.
 
-This method can be used in its static form as a slightly-nicer `setTimeout`:
+#### Q.delay(ms, value)
+
+If `value` is a promise, returns a promise that will have the same result as
+`promise`, but will only be fulfilled or rejected after at least `ms`
+milliseconds are passed.
+
+If `value` is a non-promise, returns a promise that will be fulfilled with
+`value` after at least `ms` milliseconds have passed.
+
+This method can be used in its static form as a slightly-nicer `setTimeout`,
+i.e. one in which the time comes first:
 
 ```js
 Q.delay(150).then(doSomething);
