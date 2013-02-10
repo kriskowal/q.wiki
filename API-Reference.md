@@ -6,6 +6,16 @@ a fulfilled promise first. For example, `Q.when(5, onFulfilled)` is equivalent
 to `Q(5).then(onFulfilled)`. All others have static counterparts that
 are named the same as the promise method.
 
+Some methods are named the same as JavaScript reserved words, like `try`,
+`catch`, and `finally`. This helps show the very clear parallel between standard
+synchronous language constructs and asynchronous promise operations. However,
+such use of words as property names is only supported as of the ECMAScript 5
+edition of the JavaScript language, which isn't implemented in certain older
+browsers like IE8, Safari 5, Android 2.2, or PhantomJS 1.8. If you're targeting
+those browsers, and aren't using a language like CoffeeScript that takes care of
+this for you, use their aliases instead, or escape them like `Q["try"](...)` or
+`promise["catch"](...)`.
+
 ### Core Promise Methods
 
 #### promise.then(onFulfilled, onRejected, onProgress)
@@ -17,7 +27,7 @@ progress handler.
 
 #### promise.catch(onRejected)
 
-_Alias:_ `promise.fail`
+_Alias:_ `promise.fail` (for non-ES5 browsers)
 
 A sugar method, equivalent to `promise.then(undefined, onRejected)`.
 
@@ -27,7 +37,7 @@ A sugar method, equivalent to `promise.then(undefined, undefined, onProgress)`.
 
 #### promise.finally(callback)
 
-_Alias:_ `promise.fin`
+_Alias:_ `promise.fin` (for non-ES5 browsers)
 
 Like a `finally` clause, allows you to observe either the fulfillment or
 rejection of a promise, but to do so without modifying the final value. This is
@@ -85,7 +95,7 @@ promise.then(function (o) {
 
 #### promise.delete(propertyName)
 
-_Alias:_ `promise.del`
+_Alias:_ `promise.del` (for non-ES5 browsers)
 
 Returns a promise to delete the named property of an object. Essentially
 equivalent to
@@ -171,7 +181,7 @@ as explained above for `fbind`.
 
 #### promise.fcall(...args)
 
-_Static Alias:_ `Q.try`
+_Static Alias:_ `Q.try` (ES5 browsers only)
 
 Returns a promise for the result of calling a function, with the given variadic
 arguments. Has the same return value/thrown exception translation as explained
