@@ -275,7 +275,8 @@ fulfilled or rejected after at least `ms` milliseconds have passed.
 If the static version of `Q.delay` is passed only a single argument, it returns
 a promise that will be fulfilled with `undefined` after at least `ms`
 milliseconds have passed. (If it's called with two arguments, it uses the usual
-static-counterpart algorithm, i.e. `Q.delay(value, ms)`.)
+static-counterpart translation, i.e. `Q.delay(value, ms)` is equivalent to
+`Q(value).delay(ms)`.)
 
 This is a convenient way to insert a delay into a promise chain, or even simply
 to get a nicer syntax for `setTimeout`:
