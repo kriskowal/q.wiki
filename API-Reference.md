@@ -470,7 +470,7 @@ promise that is fulfilled if the method calls back with a result, or rejected if
 it calls back with an error (or throws one synchronously). An example:
 
 ```js
-Q.npost(redisClient, "get", "user:1:id").done(function (user) {
+Q.ninvoke(redisClient, "get", "user:1:id").done(function (user) {
 });
 ```
 
