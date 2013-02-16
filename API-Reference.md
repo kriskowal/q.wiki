@@ -413,17 +413,27 @@ array as the promise's fulfillment value when doing the translation.
 
 [cpef]: http://nodejs.org/api/child_process.html#child_process_child_process_execfile_file_args_options_callback
 
-### Q.nfbind(callback, ...args)
+### Q.denodeify(callback, ...args)
+
+_Static Alias_: `Q.nfbind`
 
 Creates a promise-returning function from a Node.js-style function, optionally
 binding it with the given variadic arguments. An example:
 
 ```js
-var readFile = Q.nfbind(FS.readFile);
+var readFile = Q.denodeify(FS.readFile);
 
 readFile("foo.txt", "utf-8").done(function (text) {
 
 });
+```
+
+Note that if you have a *method* that uses the Node.js callback pattern, as
+opposed to just a *function*, you will need to bind its `this` value before
+passing it to `denodeify`, like so:
+
+```js
+var save = Q.denodeify(kitty.save.bind(kitty));
 ```
 
 ### Q.nfapply(callback, args)
