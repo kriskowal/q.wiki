@@ -415,7 +415,7 @@ array as the promise's fulfillment value when doing the translation.
 
 ### Q.denodeify(callback, ...args)
 
-_Static Alias_: `Q.nfbind`
+_Alias_: `Q.nfbind`
 
 Creates a promise-returning function from a Node.js-style function, optionally
 binding it with the given variadic arguments. An example:
