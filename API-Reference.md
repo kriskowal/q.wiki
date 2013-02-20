@@ -448,6 +448,18 @@ Q.nfapply(FS.readFile, ["foo.txt", "utf-8"]).done(function (text) {
 });
 ```
 
+Note that this example only works because `FS.readFile` is a *function* exported
+from a module, not a *method* on an object. For methods, e.g. `redisClient.get`,
+you must bind the method to an instance before passing it to `Q.nfapply` (or,
+generally, as an argument to any function call):
+
+```js
+Q.nfapply(redisClient.get.bind(redisClient), ["user:1:id"]).done(function (user) {
+});
+```
+
+The better strategy for methods would be to use `Q.npost`, as shown below.
+
 ### Q.nfcall(func, ...args)
 
 Calls a Node.js-style function with the given variadic arguments, returning a
@@ -460,6 +472,9 @@ Q.nfcall(FS.readFile, "foo.txt", "utf-8").done(function (text) {
 });
 ```
 
+The same warning about functions vs. methods applies for `nfcall` as it does for
+`nfapply`. In this case, the better strategy would be to use `Qninvoke`.
+
 ### Q.npost(object, methodName, args)
 
 Calls a Node.js-style method with the given arguments array, returning a promise
@@ -467,7 +482,7 @@ that is fulfilled if the method calls back with a result, or rejected if it
 calls back with an error (or throws one synchronously). An example:
 
 ```js
-Q.npost(redisClient, ["get", "user:1:id"]).done(function (user) {
+Q.npost(redisClient, "get", ["user:1:id"]).done(function (user) {
 });
 ```
 
