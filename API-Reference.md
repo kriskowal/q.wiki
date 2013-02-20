@@ -473,7 +473,7 @@ Q.nfcall(FS.readFile, "foo.txt", "utf-8").done(function (text) {
 ```
 
 The same warning about functions vs. methods applies for `nfcall` as it does for
-`nfapply`. In this case, the better strategy would be to use `Qninvoke`.
+`nfapply`. In this case, the better strategy would be to use `Q.ninvoke`.
 
 ### Q.npost(object, methodName, args)
 
