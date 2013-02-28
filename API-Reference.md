@@ -425,7 +425,7 @@ array as the promise's fulfillment value when doing the translation.
 
 [cpef]: http://nodejs.org/api/child_process.html#child_process_child_process_execfile_file_args_options_callback
 
-### Q.denodeify(callback, ...args)
+### Q.denodeify(nodeFunc, ...args)
 
 _Alias_: `Q.nfbind`
 
@@ -445,10 +445,27 @@ opposed to just a *function*, you will need to bind its `this` value before
 passing it to `denodeify`, like so:
 
 ```js
-var save = Q.denodeify(kitty.save.bind(kitty));
+var Kitty = mongoose.model("Kitty");
+var findKitties = Q.denodeify(Kitty.find.bind(Kitty));
 ```
 
-### Q.nfapply(callback, args)
+The better strategy for methods would be to use `Q.nbind`, as shown below.
+
+### Q.nbind(nodeMethod, thisArg, ...args)
+
+Creates a promise-returning function from a Node.js-style method, optionally
+binding it with the given variadic arguments. An example:
+
+```js
+var Kitty = mongoose.model("Kitty");
+var findKitties = Q.nbind(Kitty.save, Kitty);
+
+findKitties({ cute: true }).done(function (theKitties) {
+
+});
+```
+
+### Q.nfapply(nodeFunc, args)
 
 Calls a Node.js-style function with the given array of arguments, returning a
 promise that is fulfilled if the Node.js function calls back with a result, or
