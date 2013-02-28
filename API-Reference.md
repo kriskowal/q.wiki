@@ -259,6 +259,18 @@ Q.all([getFromDisk(), getFromCloud()]).spread(function (diskVal, cloudVal) {
 
 ### Utility Methods
 
+#### promise.thenResolve(value)
+
+_No Static Counterpart_
+
+A sugar method, equivalent to `promise.then(function () { return value; })`.
+
+#### promise.thenReject(reason)
+
+_No Static Counterpart_
+
+A sugar method, equivalent to `promise.then(function () { throw reason; })`.
+
 #### promise.timeout(ms)
 
 Returns a promise that will have the same result as `promise`, except that if
@@ -387,14 +399,14 @@ If `value` is not a promise, returns a promise that is fulfilled with `value`.
 
 Returns a promise that is rejected with `reason`.
 
-### Q.promise(factory)
+### Q.promise(resolver)
 
-Synchronously calls `factory(resolve, reject, notify)` and returns a promise
-whose state is controlled by the functions passed to `factory`. This is an
+Synchronously calls `resolver(resolve, reject, notify)` and returns a promise
+whose state is controlled by the functions passed to `resolver`. This is an
 alternative promise-creation API that has the same power as the deferred
 concept, but without introducing another conceptual entity.
 
-If `factory` throws an exception, the returned promise will be rejected with
+If `resolver` throws an exception, the returned promise will be rejected with
 that thrown exception as the rejection reason.
 
 ## Interfacing with Node.js Callbacks
