@@ -551,8 +551,8 @@ function createUser(userName, userData, callback) {
 ### deferred.makeNodeResolver()
 
 Returns a function suitable for passing to a Node.js API. That is, it has a
-signature `(err, result)` and will reject `promise` with `err` if `err` is
-given, or fulfill it with `result` if that is given.
+signature `(err, result)` and will reject `deferred.promise` with `err` if
+`err` is given, or fulfill it with `result` if that is given.
 
 
 ## Other
