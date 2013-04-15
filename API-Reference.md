@@ -271,11 +271,12 @@ _No Static Counterpart_
 
 A sugar method, equivalent to `promise.then(function () { throw reason; })`.
 
-#### promise.timeout(ms)
+#### promise.timeout(ms, message)
 
 Returns a promise that will have the same result as `promise`, except that if
 `promise` is not fulfilled or rejected before `ms` milliseconds, the returned
-promise will be rejected with an `Error` saying that the operation timed out.
+promise will be rejected with an `Error` with the given `message`. If `message`
+is not supplied, the message will be `"Timed out after " + ms + " ms"`.
 
 #### promise.delay(ms)
 
