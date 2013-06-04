@@ -227,25 +227,26 @@ Q.all([saveToDisk(), saveToCloud()]).done(function () {
 });
 ```
 
-#### promise.allResolved()
+#### promise.allSettled()
 
-Returns a promise that is fulfilled with an array containing the same promises
-as in the original array, but only after all the original promises have been
-resolved.
+Returns a promise that is fulfilled with an array of promise state snapshots,
+but only after all the original promises have settled, i.e. become either
+fulfilled or rejected.
 
 This method is often used in its static form on arrays of promises, in order to
 executed a number of operations concurrently and be notified when they all
 finish, regardless of success or failure. For example:
 
 ```js
-Q.allResolved([saveToDisk(), saveToCloud()]).spread(function (disk, cloud) {
-    console.log("saved to disk:", disk.isFulfilled());
-    console.log("saved to cloud:", cloud.isFulfilled());
+Q.allSettled([saveToDisk(), saveToCloud()]).spread(function (disk, cloud) {
+    console.log("saved to disk:", disk.state === "fulfilled");
+    console.log("saved to cloud:", cloud.state === "fulfilled");
 }).done();
 ```
 
-It can further be combined with the state-inspection methods to see what the
-fulfillment value or rejection reason of each promise was.
+The state snapshots will be in the same form as those retrieved via
+[`promise.inspect`](#promiseinspect), i.e. either
+`{ state: "fulfilled", value: v }` or `{ state: "rejected", reason: r }`.
 
 #### promise.spread(onFulfilled, onRejected)
 
@@ -319,17 +320,13 @@ version is used on non-promises, the result is always `false`.
 Returns whether a given promise is in the pending state. When the static version
 is used on non-promises, the result is always `false`.
 
-#### promise.valueOf()
+#### promise.inspect()
 
-If the promise is in the fulfilled state, returns the promise's fulfillment
-value. If the promise is pending and waiting on another promise to complete,
-returns that promise. If the promise is pending and not waiting on another
-promise, or is rejected, simply returns the promise back.
+Returns a "state snapshot" object, which will be in one of three forms:
 
-#### promise.valueOf().exception
-
-If the promise is rejected, this property will be present (i.e. `"exception" in
-promise.valueOf()` will be true) and contain the rejection reason.
+- `{ state: "pending" }`
+- `{ state: "fulfilled", value: <fulfllment value> }`
+- `{ state: "rejected", reason: <rejection reason> }`
 
 ## Promise Creation
 
