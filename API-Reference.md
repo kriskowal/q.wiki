@@ -108,6 +108,8 @@ promise.then(function (o) {
 
 #### promise.post(methodName, args)
 
+_Experimental Alias_: `promise.mapply`
+
 Returns a promise for the result of calling the named method of an object with
 the given array of arguments. The object itself is `this` in the function, just
 like a synchronous method call. Essentially equivalent to
@@ -121,6 +123,8 @@ promise.then(function (o) {
 #### promise.invoke(methodName, ...args)
 
 _Alias:_ `promise.send`
+
+_Experimental Alias_: `promise.mcall`
 
 Returns a promise for the result of calling the named method of an object with
 the given variadic arguments. The object itself is `this` in the function, just
@@ -507,6 +511,8 @@ The same warning about functions vs. methods applies for `nfcall` as it does for
 
 ### Q.npost(object, methodName, args)
 
+_Experimental Alias_: `Q.nmapply`
+
 Calls a Node.js-style method with the given arguments array, returning a promise
 that is fulfilled if the method calls back with a result, or rejected if it
 calls back with an error (or throws one synchronously). An example:
@@ -519,6 +525,8 @@ Q.npost(redisClient, "get", ["user:1:id"]).done(function (user) {
 ### Q.ninvoke(object, methodName, ...args)
 
 _Alias:_ `Q.nsend`
+
+_Experimental Alias_: `Q.nmcall`
 
 Calls a Node.js-style method with the given variadic arguments, returning a
 promise that is fulfilled if the method calls back with a result, or rejected if
