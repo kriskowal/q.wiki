@@ -591,6 +591,37 @@ Q.spawn(function* () {
 });
 ```
 
+## Error Handling and Tracking
+
+### Q.onerror
+
+A settable property that will intercept any uncaught errors that would otherwise
+be thrown in the next tick of the event loop, usually as a result of `done`.
+Can be useful for getting the full stack trace of an error in browsers, which is
+not usually possible with `window.onerror`.
+
+### Q.getUnhandledReasons()
+
+Gets an array of reasons belonging to rejected promises that currently have not
+been handled, i.e. no `onRejected` callbacks have been called for them, they
+haven't been chained off of, etc. Generally these represent potentially-"lost"
+errors, so this array should be empty except possibly at times when you are
+passing a rejected promise around asynchronously so that someone can handle the
+rejection later.
+
+### Q.stopUnhandledRejectionTracking()
+
+Turns off unhandled rejection tracking, which provides a slight efficiency
+boost if you don't find that debug information helpful. It also prevents Q from
+printing any unhandled rejection reasons upon process exit in Node.js.
+
+### Q.resetUnhandledRejections()
+
+Resets Q's internal tracking of unhandled rejections, but keeps unhandled
+rejection tracking on. This method is exposed mainly for testing and diagnostic
+purposes, where you may have accumulated some unhandled rejections but want to
+re-start with a clean slate.
+
 ## Other
 
 ### Q.isPromise(value)
@@ -600,13 +631,6 @@ Returns whether the given value is a Q promise.
 ### Q.nextTick(callback)
 
 Calls `callback` in a future turn of the event loop.
-
-### Q.onerror
-
-A settable property that will intercept any uncaught errors that would otherwise
-be thrown in the next tick of the event loop, usually as a result of `done`.
-Can be useful for getting the full stack trace of an error in browsers, which is
-not usually possible with `window.onerror`.
 
 ### Q.longStackJumpLimit
 
