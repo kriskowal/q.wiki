@@ -563,12 +563,9 @@ Returns a function suitable for passing to a Node.js API. That is, it has a
 signature `(err, result)` and will reject `deferred.promise` with `err` if
 `err` is given, or fulfill it with `result` if that is given.
 
+## Generators
 
-## Other
-
-### Q.isPromise(value)
-
-Returns whether the given value is a Q promise.
+_This functionality is experimental._
 
 ### Q.async(generatorFunction)
 
@@ -577,6 +574,28 @@ function.  This has the potential of reducing nested callbacks in engines that
 support `yield`. See [the generators example][] for further information.
 
 [the generators example]: https://github.com/kriskowal/q/tree/master/examples/async-generators
+
+### Q.spawn(generatorFunction)
+
+This immediately runs a generator function, and forwards any uncaught errors to
+`Q.onerror`. An uncaught error is deemed to occur if the function returns a
+rejected promise. Note that this automatically occurs if the generator function
+throws an error, e.g. by `yield`ing on a promise that becomes rejected without surrounding that code with a `try`/`catch`:
+
+```js
+Q.spawn(function* () {
+    // If `createUser` returns a rejected promise, the rejection reason will
+    // reach `Q.onerror`.
+    var user = yield createUser();
+    showUserInUI(user);
+});
+```
+
+## Other
+
+### Q.isPromise(value)
+
+Returns whether the given value is a Q promise.
 
 ### Q.nextTick(callback)
 
