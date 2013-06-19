@@ -34,7 +34,7 @@ handler applies only to the given promise and does not catch an exception
 thrown in the fulfillment handler.
 
 ```javascript
-var processed = Q.call(function (json) {
+var processed = Q.fcall(function (json) {
     return JSON.parse(json);
 })
 .then(function (info) {
