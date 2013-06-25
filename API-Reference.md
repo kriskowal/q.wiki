@@ -629,16 +629,24 @@ Returns whether the given value is a Q promise.
 
 Calls `callback` in a future turn of the event loop.
 
-### Q.longStackJumpLimit
+### Q.promised(func)
 
-A settable property that lets you specify how many "stack jumps" should be
-tracked in asynchronous operations, so that if an uncaught error is thrown by
-`done` or a rejection reason's `stack` property is inspected in a rejection
-callback, a long stack trace is produced.
+Creates a new version of `func` that accepts any combination of promise and
+non-promise values, converting them to their fulfillment values before calling
+the original `func`. The returned version also always returns a promise: if
+`func` does a `return` or `throw`, then `Q.promised(func)` will return
+fulfilled or rejected promise, respectively.
 
-As of this writing, the default value is `1`, and setting it higher does not
-work yet. If you are using Q in performance- or memory-sensitive situations, it
-should be set to `0`.
+This can be useful for creating functions that accept either promises or
+non-promise values, and for ensuring that the function always returns a promise
+even in the face of unintentional thrown exceptions.
+
+### Q.longStackSupport
+
+A settable property that lets you turn on long stack trace support. If turned
+on, "stack jumps" will be tracked across asynchronous promise operations, so
+that if an uncaught error is thrown by `done` or a rejection reason's `stack`
+property is inspected in a rejection callback, a long stack trace is produced.
 
 ## Custom Messaging API (Advanced)
 
