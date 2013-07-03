@@ -460,7 +460,7 @@ binding it with the given variadic arguments. An example:
 
 ```js
 var Kitty = mongoose.model("Kitty");
-var findKitties = Q.nbind(Kitty.save, Kitty);
+var findKitties = Q.nbind(Kitty.find, Kitty);
 
 findKitties({ cute: true }).done(function (theKitties) {
 
