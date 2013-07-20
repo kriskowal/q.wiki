@@ -58,16 +58,20 @@ there is an unhandled rejection, either because `promise` is rejected and no
 threw an error or returned a rejected promise, the resulting rejection reason
 is thrown as an exception in a future turn of the event loop.
 
-This method should be used to terminate chains of promises. Since exceptions
-thrown in `then` callbacks are consumed and transformed into rejections,
-exceptions are easy to accidentally, silently ignore. By arranging for the
-exception to be thrown in a future turn of the event loop, so that it won't be
-caught, it causes an `onerror` event on the browser `window`, or an
-`uncaughtException` event on Node.js's `process` object.
+This method should be used to terminate chains of promises that will not be
+passed elsewhere. Since exceptions thrown in `then` callbacks are consumed and
+transformed into rejections, exceptions at the end of the chain are easy to
+accidentally, silently ignore. By arranging for the exception to be thrown in a
+future turn of the event loop, so that it won't be caught, it causes an
+`onerror` event on the browser `window`, or an `uncaughtException` event on
+Node.js's `process` object.
 
 Exceptions thrown by `done` will have long stack traces, if
 `Q.longStackJumpLimit` is set to a positive value. If `Q.onerror` is set,
 exceptions will be delivered there instead of thrown in a future turn.
+
+*The Golden Rule of `done` vs. `then` usage is: either `return` your promise to
+someone else, or if the chain ends with you, call `done` to terminate it.*
 
 ### Promise-for-Object Methods
 
