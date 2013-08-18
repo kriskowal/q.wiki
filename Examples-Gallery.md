@@ -27,3 +27,5 @@
 [Concurrent Promises using `allResolved`, `spread` and `all`](https://github.com/basicallydan/q-examples/blob/master/wait-for-multiple-promises.js). Shows how one would go about having a bunch of functions that can execute together while another waits before executing, and how this could be done at the beginning of a chain, or during a chain. Plus, shows those concurrent promises piping through their values to the next function in the chain, together.
 
 [Using promises as a cache and resource sharing feature](https://gist.github.com/wmertens/5830351). Shows how to store results from long-running functions so the result can be used by many callers. Useful for web services.
+
+[Using promises as way to abstract the IndexedDb API into a usable interface](https://github.com/somecallmechief/oj-qdb). Wraps each async call to an IndexedDb instance/transaction/cursor or update with a promise. This allows the user to think only about the desired sequence of events, as opposed to the actual async sequence of events under the hood, without needing to worry about the order of operations.
