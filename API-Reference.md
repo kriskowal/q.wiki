@@ -67,7 +67,7 @@ future turn of the event loop, so that it won't be caught, it causes an
 Node.js's `process` object.
 
 Exceptions thrown by `done` will have long stack traces, if
-`Q.longStackJumpLimit` is set to a positive value. If `Q.onerror` is set,
+`Q.longStackSupport` is set to `true`. If `Q.onerror` is set,
 exceptions will be delivered there instead of thrown in a future turn.
 
 *The Golden Rule of `done` vs. `then` usage is: either `return` your promise to
