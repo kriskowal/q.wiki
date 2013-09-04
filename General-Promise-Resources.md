@@ -1,0 +1,11 @@
+## Presentations
+
+- ["Redemption from Callback Hell"](https://speakerdeck.com/mjijackson/redemption-from-callback-hell) ([video](http://www.youtube.com/watch?v=hf1T_AONQJU)) introduces how you can avoid the problems of messy callback APIs by using promises
+- ["Promises, Promises"](http://www.slideshare.net/domenicdenicola/promises-promises) ([video](http://www.youtube.com/watch?v=MNxnHbyzhuo)) introduces promises from the ground up, gives an overview of the recent history of promises, and provides some guidance on using promises in your real-world code.
+- ["Callbacks, Promises, and Coroutines (oh my!)"](http://www.slideshare.net/domenicdenicola/callbacks-promises-and-coroutines-oh-my-the-evolution-of-asynchronicity-in-javascript) is a deep dive into asynchronous programming patterns and practices, including introductory material for those new to asynchronous programming.
+- ["Boom! Promises/A+ Was Born"](http://www.slideshare.net/domenicdenicola/boom-promisesa-was-born) explains the Promises/A+ zeitgeist.
+
+## Blog Posts
+
+- [promisejs.org's Introduction page](http://www.promisejs.org/intro/) shows the very basics of using promises.
+- ["You're Missing the Point of Promises"](http://domenic.me/2012/10/14/youre-missing-the-point-of-promises/) emphasizes the parallel between sequential synchronous code and promise-based asynchronous code.
