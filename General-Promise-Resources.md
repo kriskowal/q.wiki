@@ -9,3 +9,8 @@
 
 - [promisejs.org's Introduction page](http://www.promisejs.org/intro/) shows the very basics of using promises.
 - ["You're Missing the Point of Promises"](http://domenic.me/2012/10/14/youre-missing-the-point-of-promises/) emphasizes the parallel between sequential synchronous code and promise-based asynchronous code.
+
+## Podcasts
+
+- [JavaScript Jabber #37](http://javascriptjabber.com/037-jsj-promises-with-domenic-denicola-and-kris-kowal/), by the maintainers of this library, was all about promises and Q.
+- [NodeUp #46](http://nodeup.com/fortysix), a "promises by promisers show," was about promises and generators in the Node.js ecosystem.
