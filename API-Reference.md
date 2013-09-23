@@ -552,7 +552,7 @@ return promises but also accept Node.js-style callbacks. For example:
 function createUser(userName, userData, callback) {
     return database.ensureUserNameNotTaken(userName)
     .then(function () {
-        database.saveUserData(userName, userData);
+        return database.saveUserData(userName, userData);
     })
     .nodeify(callback);
 }
