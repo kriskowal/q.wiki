@@ -5,6 +5,7 @@
 - ["Callbacks, Promises, and Coroutines (oh my!)"](http://www.slideshare.net/domenicdenicola/callbacks-promises-and-coroutines-oh-my-the-evolution-of-asynchronicity-in-javascript) is a deep dive into asynchronous programming patterns and practices, including introductory material for those new to asynchronous programming.
 - ["Boom! Promises/A+ Was Born"](http://www.slideshare.net/domenicdenicola/boom-promisesa-was-born) explains the Promises/A+ zeitgeist.
 - ["Promises and Generators: Control Flow Utopia"](http://pag.forbeslindesay.co.uk/#/) steps through a specific example, showing the pitfalls of callback-based solutions and the benefits promises alone can give you, as well as promises plus ES6 generators.
+- ["The Promised Land"](http://www.youtube.com/watch?v=g5CSaK3HqVA) introduces promises and the RSVP.js library, both generally and in an Ember.js context.
 
 ## Blog Posts
 
