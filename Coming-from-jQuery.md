@@ -1,190 +1,176 @@
-**As of jQuery 1.8, this document is obsolete. jQuery 1.8 revised `then` to return a promise. This will need to be updated.**
+Welcome! Q works well alongside jQuery’s promise system, but the patterns are a
+little bit different.
+
+In Q, promises are better suited to error handling, and maintaining the parallel
+between normal synchronous code and asynchronous promise code. jQuery's promises
+do not try to make this parallel, and thus jQuery and Q diverge in several
+design decisions which we outline here.
 
 
-Welcome! Q works well alongside jQuery’s promise system, but the
-patterns are a little bit different.
+## Exception Handling
 
-In Q, ``then`` is the heart of the library, but it is not
-the same as ``then`` in jQuery.  It more like jQuery’s ``pipe``.
+jQuery's `then` does not handle exceptions thrown inside the handlers passed to
+`then`; instead, it lets them bubble, usually reaching `window.onerror`. Q, and
+Promises/A+ generally, instead maintains a strong correspondence: `return` means
+resolve the promise; `throw` means reject the promise. So code like this:
+
+```js
+var promise2 = promise1.then(function () {
+    throw new Error("boom!");
+});
+```
+
+will result in `promise2` being rejected in Q, whereas in jQuery, the thrown
+exception will be un-handleable by user code, instead bubbling to
+`window.onerror`.
+
+The Promises/A+ model is much more powerful, as it maintains the parallel
+between synchronous code and asynchronous code. It allows you to reuse
+synchronous functions, like `JSON.parse`, that may throw, inside your
+asynchronous promise handlers. Those synchronous failures, when introduced into
+an asynchronous workflow, will create asynchronous failures, which you can then
+handle asynchronously inside the promise model. In this way, using Q gives you
+back control over your exceptions.
+
+However, you do have to be careful with the Promises/A+ model. Since Q lets you
+handle your own exceptions, you need to not forget about them, letting them be
+trapped in rejected promises forever, with nobody to look at those rejections!
+The easiest way to do this is to follow the advice [from the Q readme][advice]:
+always end a promise chain by either `return`ing the promise to the caller, or
+calling `.done()` to signify that any unhandled rejections are no longer your
+responsibility, and should be thrown.
+
+[advice]: https://github.com/kriskowal/q#the-end
 
 
 ## Chaining
 
-jQuery’s ``then`` method is consistent with jQuery’s internal ideas
-about chaining, but inconsistent with common usage of promises.  In
-jQuery, chaining functions usually return the ``this`` object of the
-call so you can build up lots of handlers on a single object.  With
-promises, though, it is far more common that you will only need to set
-up handlers on the promise once.  ``pipe`` is far more useful for
-modeling ``return``, ``try``, ``catch``, and ``finally`` asynchronously.
-All of Q’s methods on promises return a new promise, not ``this``.  The
-new promise gets resolved with the return value of either the
-fulfillment handler or the error handler.  Only one of these functions
-will be called, and each function can only return a value or throw an
-exception.  If a callback throws an exception, the promise gets
-rejected.  If a callback returns a promise, it gets “piped” or
-“forwarded”, allowing the returned promise to make progress without
-necessarily being “fully resolved” the same turn.
+jQuery's `done` and `fail` methods are consistent with jQuery's internal ideas
+about chaining, but inconsistent with common usage of promises. In jQuery,
+chaining functions usually return the `this` object of the call so you can
+build up lots of handlers on a single object. With promises, though, it is far
+more common that you will only need to set up handlers on the promise once,
+modeling the linear, non-branching synchronous control flow of `return`, `try`,
+`catch`, and `finally`—but asynchronously.
 
-This is an example from jQuery on how to call a chain of
-asynchronous functions, feeding the result of each step into the next.
+All of Q’s methods on promises return a new promise, not `this`. The new promise
+gets resolved with the return value of either the fulfillment handler or the
+rejection handler. Only one of these functions will be called, and each function
+can only return a value or throw an exception. If a handler throws an exception,
+the promise gets rejected. If a handler returns a promise, it gets “forwarded”
+to the promise that was originally returned.
 
-```javascript
-var request = $.ajax( url, { dataType: "json" } ),
-    chained = request.pipe(function( data ) {
-      return $.ajax( url2, { data: { user: data.userId } } );
-    });
-chained.done(function( data ) {
-  // data retrieved from url2 as provided by the first request
+The practical upside of this is that in jQuery, the methods `done` and `fail`
+are often used to attach handlers by taking advantage of their `this`-returning
+nature. Thus, where in Q you might write
+
+```js
+qPromise.then(success, failure);
+```
+
+with jQuery promises people often write
+
+```js
+jQueryPromise.done(success).fail(failure);
+```
+
+In Q, the first pattern is correct. `fail` is an alias for `catch`, which, just
+like `then`, will return a new promise. And `done` is something else entirely.
+It is essentially a version of `then` that signifies the end of the chain. It
+will return `undefined`, and any errors thrown in its handlers will be
+re-thrown, since there is no promise returned for it to forward them to.
+
+
+## Asynchrony
+
+jQuery's promises are not guaranteed to be asynchronous. Thus, code like
+
+```js
+jQueryPromise.then(function () {
+    myObject.state = "X";
+});
+
+myObject.state = "A";
+```
+
+could either end up with your object in state `"X"`, or in state `"A"`,
+depending on whether `jQueryPromise` was an asynchronous promise or a
+synchronous promise. This introduces control-flow hazards and race conditions
+into your code, as you cannot expect any given execution order for jQuery
+promise-based code.
+
+In Q, and indeed in all Promises/A+ compliant libraries, promises are guaranteed
+to be asynchronous. So code of the form
+
+```js
+qPromise.then(function () {
+    myObject.state = "X";
+});
+
+myObject.state = "A";
+```
+
+will always end up with your object in state `"X"`.
+
+
+## Single vs. Multiple Values
+
+In Q, all promises can have either a single value, if fulfilled, or a single
+reason, if rejected. This parallels how a synchronous function can either
+return a single value, or throw a single exception.
+
+This is different from jQuery, which chooses to forgo the sync/async parallel,
+and instead commonly pass multiple values to its promise handlers. So if you
+are used to writing code like
+
+```js
+$.ajax(...).then(function (data, status, xhr) {
+    console.log(data, status, xhr);
 });
 ```
 
-Here’s an example of using Q and jQuery together for the same job.
-We’re using ``Q.when`` in this case to convert jQuery’s promise into a
-Q promise.
+when transitioning to Q you should treat promise-returning functions like normal
+synchronous functions, in that you should assume they only return a single
+object, perhaps like so:
 
-```javascript
-Q.when($.ajax(url, {dataType: "json"}))
-.then(function (data) {
-    return Q.when($.ajax(url2, {data: {user: data.userId}}));
-})
-.then(function (data) {
-    // data retrieved from url2
-})
-```
-
-Here’s what it can look like with Q and a library that returns Q
-promises.  We’re using ``Q.call`` to make the indentation level of the
-operations even, to guarantee that each operation happens in its own
-event, and to guarantee that if an exception is thrown by ``getJson``,
-even in the first turn, that exception will percolate down the chain.
-
-```javascript
-Q.call(function () {
-    return getJson(url);
-})
-.then(function (data) {
-    return getJson(url2, {data: {user: data.userId}});
-})
-.then(function (data) {
-    // data retrieved from url2
-})
-```
-
-
-## Multiple values
-
-jQuery’s promises represent multiple values.  Q comes from an older
-school of thought, where a promise represents either the return value
-or the exception thrown by a function.  Q’s syntax is optimized for
-pipelines, whereas jQuery’s is optimized for multi-value promises and
-parallel handling of one promise.
-
-This is a jQuery observing multiple promises and observing all of
-their results together.
-
-```javascript
-$.when(x, y, z)
-.then(function (x, y, z) {
-})
-```
-
-With Q, you explicitly ask ``Q.all`` to provide a promise for an array
-of fullfilled values from an array of promises.  You can use ``then``
-to get the array.
-
-```javascript
-Q.all([x, y, z])
-.then(function (xyz) {
-    var x = xyz[0];
-    var y = xyz[1];
-    var z = xyz[2];
+```js
+qAjax(...).then(function (result) {
+    console.log(result.data, result.status, result.xhr);
 });
 ```
 
-But, if you have an array with a known length that you want to spread
-into the variadic arguments of your fulfillment handler, you can use
-the ``spread`` function.
+If you are using the "multiple return values" feature for something that should
+actually be treated as an array, then you can just use an array. Q even provides
+the `spread` function to make this a bit easier:
 
-```javascript
-Q.all([x, y, z])
-.spread(function (x, y, z) {
-})
-```
-
-``all`` and ``spread`` work independently, so you can combine them in
-a lot of different ways.
-
-```javascript
-Q.call(function () {
-    return [getA(), getB(), getC()];
-})
-.all()
-.spread(function (a, b, c) {
-})
-```
-
-```javascript
-getX().then(function (x) {
-    return Q.all([
-        x.getA(),
-        x.getB(),
-        x.getC()
-    ]);
-);
-```
-
-
-## Multiple observers
-
-It’s also a common pattern in jQuery that any function that accepts a
-single function can also accept an array of functions that will be
-applied in order.  That would not work with jQuery’s ``pipe`` and it
-does not work with Q’s ``then``.  The reason for this is that
-``then`` returns a new promise that gets resolved by the return value
-or thrown exception of the ``callback`` or the ``errback``.  Only one
-of these functions can be called, so which function resolves the
-promise is unambiguous.
-
-```javascript
-return promise.then(
-function win(value) {
-    return value; 
-}, function fail(error) {
-    throw error;
+```js
+$.when(jQueryPromise1, jQueryPromise2).then(function (result1, result2) {
+    
 });
-```
 
-If ``then`` were to accept multiple functions for the callback or
-errback, they would fight for the right to resolve the promise, and it
-is extreemly rare that you will want to observe
-the fulfillment or rejection of the same promise more than once in the
-same place.  However, if this is what you want, you can:
+// becomes
 
-```javascript
-var promise = getPromise();
-promise.then(function (value) {
-})
-promise.then(function (sameValue) {
-})
+Q.all([qPromise1, qPromise2]).spread(function (result1, result2) {
+    
+});
 ```
 
 
 ## Deferreds, Promises, Resolvers
 
-jQuery balances the principle of least-authority differently than Q.  Q
+jQuery balances the principle of least-authority differently than Q. Q
 separates authority by default and jQuery provides a mechanism for separating
 authority.
 
 Both Q and jQuery provide a deferred object that hosts the authorities of
-observing progress and causing progress.  In Q, the deferred has a ``promise``
-object that is the sole interface for observing progress.  The ``resolve`` and
-``reject`` functions make progress.  Only the ``promise`` has the promise API.
-In jQuery, the deferred object is both the promise and the deferred, but it
-provides a ``promise`` **function** that can either return the promise part of
+observing state and changing state. In Q, the deferred has a `promise`
+property that is the sole interface for observing state. The `resolve` and
+`reject` functions change state. Only the `promise` has the promise API in Q.
+In jQuery, the `$.Deferred` object is both the promise and the deferred, but it
+provides a `promise()` *function* that can either return the promise part of
 the API, or put the promise methods on another object.
 
-```javascript
+```js
 function foo() {
     var result = Q.defer();
     result.resolve(10);
@@ -192,7 +178,7 @@ function foo() {
 }
 ```
 
-```javascript
+```js
 function foo() {
     var result = $.Deferred();
     result.resolve(10);
@@ -201,92 +187,162 @@ function foo() {
 }
 ```
 
-Q is less prone to accidental gifting of excess authority.  It’s easier to give
+Q is less prone to accidental gifting of excess authority. It’s easier to give
 than to take back.
-
-
-## Progress
-
-Q does not presently support progress notification.
 
 
 ## Context
 
-Q does not track the context object that goes with a fulfilled value
-since this cannot be expressed with a return value of thrown exception
-in a callback.  As such, if you want a particular ``this`` bound in
-your handler functions, you will need to bind it yourself or bind it
-to another value in scope.
+Q does not track the context object that goes with a fulfilled value since this
+cannot be expressed with a return value or thrown exception in the synchronous
+parallel. As such, if you want a particular `this` bound in your handler
+functions, you will need to bind it yourself or bind it to another value in
+scope. It is not the resolving party's job to decide what `this` the handler
+should be called with.
 
-```javascript
+```js
 var self = this;
 promise.then(function () {
     // use self
 });
 ```
 
-```javascript
+```js
 promise.then(function () {
     // use this
 }.bind(this));
 ```
 
+
+## Terminology
+
+Q uses the [Promises/A+](http://promisesaplus.com/) terminology, wherein
+promises can be in one of three states:
+
+- **Pending**, wherein the promise does not yet have a value;
+- **Fulfilled**, wherein the promise has a value;
+- **Rejected**, wherein the promise does not have a value but does have a
+  reason why it couldn't give you that value.
+
+Additionally, Promises/A+ uses the word "settled" to mean "either fulfilled or
+rejected."
+
+jQuery promises have states that are somewhat analogous to these. The biggest
+difference is that they use "resolved" where Promises/A+ says "fulfilled." In
+Q, "resolved" actually means "has been locked in to one course of action"; a
+promise can be in any of the three states, but also be resolved. For more
+details on this see ["States and Fates"][states-and-fates].
+
+[states-and-fates]: https://github.com/domenic/promises-unwrapping/blob/master/states-and-fates.md
+
+
 ## Reference
 
--   ``always`` (promise, deferred) is ``fin`` for “finally” and is
-    supported both as ``promise.fin(handler)`` and ``Q.fin(promise,
-    handler)``.
-
--   ``done`` (promise, deferred): use ``promise.then(win)`` or
-    ``Q.when(promise, win)``.  ``then`` and ``when`` do not support
-    multiple handlers, but any argument can be falsy, in which case
-    the resolution will be forwarded implicitly.
-
--   ``fail`` (promise, deferred) is the same name but does not support
-    multiple handlers.
-
--   ``isRejected`` (promise, deferred): use ``Q.isRejected(promise)``
-
--   ``isResolved`` (promise, deferred): use ``Q.isResolved(promise)``.
-    Q also has ``Q.isFulfilled(promise)`` to distinguish between
-    fulfillment and rejection, which are both types of resolution.
-
--   ``notify`` (deferred): Q does not yet support progress
-    notification.
-
--   ``notifyWith`` (deferred): Q does not yet support progress
-    notification.
-
--   ``pipe`` (promise, deferred) is simply ``promise.then(win, fail)``
-    or ``Q.when(promise, win, fail)``.
-
--   ``progress`` (deferred): Q does not support progress handlers.
-
--   ``promise`` (deferred): use ``deferred.promise`` as a property,
-    not a function.  You **must** get the ``promise`` part of a
-    deferred; the deferred does not have the promise API.
-
--   ``reject`` (deferred) is the same.
-
--   ``rejectWith`` (deferred): use ``bind`` or bind ``this`` to
-    another value in scope.
-
--   ``resolve`` (deferred) is the same.
-
--   ``resolveWith`` (deferred): use ``bind`` or bind ``this`` to
-    another value in scope.
-
--   ``state`` (promise, deferred): use ``isResolved``, ``isFulfilled``
-    or ``isRejected``.  It is very rare to need to observe the
-    internal state in the same event.
-
--   ``then`` (promise, deferred): use ``then``, but it does not return
-    the ``this`` object; it returns a new promise.  If you want to use
-    the same promise multiple times, you will need to capture it in a
-    variable to reuse it, which will probably never be necessary.
-
--   ``when`` ($) is similar to ``Q.when(promise, win, fail)`` and can
-    be used in the same fashion for single-value promises since
-    ``win`` and ``fail`` handlers are optional and forward to the
-    returned promise if omitted.
-
+<table>
+    <thead>
+        <tr>
+            <th>jQuery</th>
+            <th>Q</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>then</code></td>
+            <td><code>then</code></td>
+            <td>Q's <code>then</code>, and in fact all of its methods, have
+                different exception-handling behavior, as described above.</td>
+        </tr>
+        <tr>
+            <td><code>done</code></td>
+            <td><code>then</code></td>
+            <td><code>then</code> does not support multiple handlers; use
+                multiple calls to <code>then</code> to attach them.</td>
+        </tr>
+        <tr>
+            <td><code>fail</code></td>
+            <td><code>catch</code></td>
+            <td><code>catch</code> does not support multiple handlers; use
+                multiple calls to <code>catch</code> to attach them.</td>
+        </tr>
+        <tr>
+            <td><code>progress</code></td>
+            <td><code>progress</code></td>
+            <td><code>progress</code> does not support multiple handlers; use
+                multiple calls to <code>progress</code> to attach them.</td>
+        </tr>
+        <tr>
+            <td><code>always</code></td>
+            <td><code>finally</code></td>
+            <td><code>finally</code> has semantics that better parallel
+                synchronous <code>try</code>-<code>finally</code>, instead of
+                simply passing the same handler for both fulfillment and
+                rejection.</td>
+        </tr>
+        <tr>
+            <td><code>isResolved</code></td>
+            <td><code>isFulfilled</code></td>
+            <td>As noted above, jQuery uses the term "resolved" where
+                Promises/A+ libraries use "fulfilled."</td>
+        </tr>
+        <tr>
+            <td><code>isRejected</code></td>
+            <td><code>isRejected</code></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><code>resolve</code></td>
+            <td><code>deferred.resolve</code></td>
+            <td>If you pass a promise to Q's <code>resolve</code>, then
+                <code>deferred.promise</code> will follow the passed promise's
+                state.</td>
+        </tr>
+        <tr>
+            <td><code>resolveWith</code></td>
+            <td>(none)</td>
+            <td>Q does not allow the deferred to control the <code>this</code>
+                of the promise handlers.</td>
+        </tr>
+        <tr>
+            <td><code>reject</code></td>
+            <td><code>deferred.reject</code></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><code>rejectWith</code></td>
+            <td>(none)</td>
+            <td>Q does not allow the deferred to control the <code>this</code>
+                of the promise handlers.</td>
+        </tr>
+        <tr>
+            <td><code>notify</code></td>
+            <td><code>deferred.notify</code></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><code>resolveWith</code></td>
+            <td>(none)</td>
+            <td>Q does not allow the deferred to control the <code>this</code>
+                of the promise handlers.</td>
+        </tr>
+        <tr>
+            <td><code>deferred.promise</code> (method)</td>
+            <td><code>deferred.promise</code> (property)</td>
+            <td>You *must* get the <code>promise</code> part of the deferred;
+                the deferred does not have the promise API.</td>
+        </tr>
+        <tr>
+            <td><code>state</code></td>
+            <td><code>inspect</code></td>
+            <td><code>inspect</code> returns state snapshot objects in the form
+                <code>{ state, value|reason }</code>.</td>
+        </tr>
+        <tr>
+            <td><code>$.when</code></td>
+            <td><code>Q</code> or <code>Q.all</code></td>
+            <td>Use the <code>Q</code> function to turn the non-promise values
+                into promises, or pass an array to <code>Q.all</code> to get
+                back a promise for an array of the results.</td>
+        </tr>
+    </tbody>
+</table>
