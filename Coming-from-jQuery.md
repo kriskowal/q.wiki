@@ -86,7 +86,7 @@ reuse a reference to the promise instead of chaining.
 ```js
 var promiseB = qPromiseA.then(makeB);
 var promiseC = qPromiseA.then(makeC);
-qPromiseA.fail(handleFailureA).done();
+qPromiseA.catch(handleFailureA).done();
 ```
 
 This creates a fork in your control flow, where the fulfillment of `qPromiseA`
