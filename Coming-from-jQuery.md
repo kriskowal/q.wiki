@@ -80,7 +80,8 @@ It is essentially a version of `then` that signifies the end of the chain. It
 will return `undefined`, and any errors thrown in its handlers will be
 re-thrown, since there is no promise returned for it to forward them to.
 
-With Q, you *can* attach multiple handlers to a single promise.
+With Q, you *can* attach multiple handlers to a single promise, but you have to
+reuse a reference to the promise instead of chaining.
 
 ```js
 var promiseB = qPromiseA.then(makeB);
