@@ -63,8 +63,10 @@ return Q.promise(function (resolve) {
         url: "foobar.html",
         type: "GET"
     }).then(function (data, textStatus, jqXHR) {
+        delete jqXHR.then; // treat xhr as a non-promise
         resolve(jqXHR);
     }, function (jqXHR, textStatus, errorThrown) {
+        delete jqXHR.then; // treat xhr as a non-promise
         resolve(jqXHR);
     });
 });
