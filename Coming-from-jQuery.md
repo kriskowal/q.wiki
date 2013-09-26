@@ -48,32 +48,27 @@ responsibility, and should be thrown.
 Converting from jQuery promises to Q is easy! Simply pass the promise into the Q function:
 
 ```js
-return Q.try(function() {
-    return Q(jQuery.ajax({
-        url: "foobar.html",
-        type: "GET"
-    })).then(function (data) {
-        // on success
-    }, function (xhr) {
-        // on failure
-    });
+return Q(jQuery.ajax({
+    url: "foobar.html", 
+    type: "GET"
+})).then(function (data) {
+    // on success
+}, function (xhr) {
+    // on failure
 });
 
 // Similar to jQuery's "complete" callback: return "xhr" regardless of success or failure
-return Q.try(function() {
-    var deferred = Q.defer();
+return Q.promise(function (resolve) {
     jQuery.ajax({
         url: "foobar.html",
         type: "GET"
     }).then(function (data, textStatus, jqXHR) {
-        deferred.resolve(jqXHR);
+        resolve(jqXHR);
     }, function (jqXHR, textStatus, errorThrown) {
-        deferred.resolve(jqXHR);
+        resolve(jqXHR);
     });
-    return deferred.promise;
 });
 ```
-
 
 ## Chaining
 
