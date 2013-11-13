@@ -29,3 +29,5 @@
 [Using promises as a cache and resource sharing feature](https://gist.github.com/wmertens/5830351). Shows how to store results from long-running functions so the result can be used by many callers. Useful for web services.
 
 [Using promises as way to abstract the IndexedDb API into a usable interface](https://github.com/somecallmechief/oj-qdb). Wraps each async call to an IndexedDb instance/transaction/cursor or update with a promise. This allows the user to think only about the desired sequence of events, as opposed to the actual async sequence of events under the hood, without needing to worry about the order of operations.
+
+[Q.js examples](https://gist.github.com/guptag/7205768) - Small snippets to understand various api methods in Q.js
