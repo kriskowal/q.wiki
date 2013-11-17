@@ -272,13 +272,13 @@ Q.all([getFromDisk(), getFromCloud()]).spread(function (diskVal, cloudVal) {
 
 _No Static Counterpart_
 
-A sugar method, equivalent to `promise.then(function (value) { return value; })`.
+A sugar method, equivalent to `promise.then(function () { return value; })`.
 
 #### promise.thenReject(reason)
 
 _No Static Counterpart_
 
-A sugar method, equivalent to `promise.then(function (reason) { throw reason; })`.
+A sugar method, equivalent to `promise.then(function () { throw reason; })`.
 
 #### promise.timeout(ms, message)
 
