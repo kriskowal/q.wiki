@@ -86,30 +86,6 @@ promise.then(function (o) {
 });
 ```
 
-#### promise.set(propertyName, value)
-
-Returns a promise to set the named property of an object. Essentially equivalent
-to
-
-```js
-promise.then(function (o) {
-    o[propertyName] = value;
-});
-```
-
-#### promise.delete(propertyName)
-
-_Alias:_ `promise.del` (for non-ES5 browsers)
-
-Returns a promise to delete the named property of an object. Essentially
-equivalent to
-
-```js
-promise.then(function (o) {
-    delete o[propertyName];
-});
-```
-
 #### promise.post(methodName, args)
 
 _Experimental Alias_: `promise.mapply`
@@ -147,7 +123,7 @@ promise.then(function (o) {
 
 ### Promise-for-Function Methods
 
-#### promise.fbind(...args)
+#### promise.fbind(...args) *(deprecated)*
 
 Returns a new function that calls a function asynchronously with the given
 variadic arguments, and returns a promise. Notably, any synchronous return
@@ -405,7 +381,7 @@ If `value` is not a promise, returns a promise that is fulfilled with `value`.
 
 Returns a promise that is rejected with `reason`.
 
-### Q.promise(resolver)
+### Q.Promise(resolver)
 
 Synchronously calls `resolver(resolve, reject, notify)` and returns a promise
 whose state is controlled by the functions passed to `resolver`. This is an
@@ -512,7 +488,7 @@ The same warning about functions vs. methods applies for `nfcall` as it does for
 
 ### Q.npost(object, methodName, args)
 
-_Experimental Alias_: `Q.nmapply`
+_Deprecated Alias_: `Q.nmapply`
 
 Calls a Node.js-style method with the given arguments array, returning a promise
 that is fulfilled if the method calls back with a result, or rejected if it
@@ -527,7 +503,7 @@ Q.npost(redisClient, "get", ["user:1:id"]).done(function (user) {
 
 _Alias:_ `Q.nsend`
 
-_Experimental Alias_: `Q.nmcall`
+_Deprecated Alias_: `Q.nmcall`
 
 Calls a Node.js-style method with the given variadic arguments, returning a
 promise that is fulfilled if the method calls back with a result, or rejected if
@@ -629,10 +605,6 @@ re-start with a clean slate.
 
 Returns whether the given value is a Q promise.
 
-### Q.nextTick(callback)
-
-Calls `callback` in a future turn of the event loop.
-
 ### Q.promised(func)
 
 Creates a new version of `func` that accepts any combination of promise and
@@ -658,26 +630,6 @@ The `Q` promise constructor establishes the basic API for performing operations
 on objects: "get", "put", "del", "post", "apply", and "keys". This set of
 "operators" can be extended by creating promises that respond to messages with
 other operator names, and by sending corresponding messages to those promises.
-
-### Q.makePromise(handlers, fallback, valueOf, exception)
-
-Creates a stand-alone promise that responds to messages. These messages have an
-operator like "when", "get", "put", and "post", corresponding to each of the
-above functions for sending messages to promises.
-
-`handlers` is an object with function properties corresponding to operators.
-When the made promise receives a message and a corresponding operator exists in
-the `handlers`, the function gets called with the variadic arguments sent to the
-promise.  If no `handlers` entry exists for that message, the `fallback`
-function is called with the operator and the subsequent variadic arguments.
-These functions return a promise for the eventual resolution of the promise
-returned by the message-sender. The default fallback returns a rejection.
-
-The `valueOf` function, if provided, overrides the `valueOf` function of the
-returned promise. This is useful for providing information about the promise in
-the same turn of the event loop. For example, resolved promises return their
-resolution value and rejections return an object that is recognized by
-`isRejected`.
 
 ### promise.dispatch(operator, args)
 
