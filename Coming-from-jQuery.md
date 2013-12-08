@@ -277,7 +277,7 @@ Q, "resolved" actually means "has been locked in to one course of action"; a
 promise can be in any of the three states, but also be resolved. For more
 details on this see ["States and Fates"][states-and-fates].
 
-[states-and-fates]: https://github.com/domenic/promises-unwrapping/blob/master/states-and-fates.md
+[states-and-fates]: https://github.com/domenic/promises-unwrapping/blob/master/docs/states-and-fates.md
 
 
 ## Reference
