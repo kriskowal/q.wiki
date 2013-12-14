@@ -17,6 +17,13 @@ There are many libraries that consume or provide promises. Here is a list of som
 -   [Joey](https://github.com/montagejs/joey) HTTP route configuration based on Q-IO.
 -   [QEJS](https://github.com/jepso/QEJS)
     Adds promises to EJS templating.
--   [Zanimo.js](http://github.com/peutetre/zanimo) Animation library wrapping css3 transitions in promises
+-   [Zanimo.js](http://github.com/peutetre/zanimo) 
+    Animation library wrapping css3 transitions in promises
+-   [Qajax](https://github.com/gre/qajax) 
+    A simple and pure `XMLHttpRequest` wrapper for ajax requests.
+-   [Qimage](https://github.com/gre/qimage) 
+    A simple `Image` wrapper for loading images.
+-   [Qretry](https://github.com/gre/qretry) 
+    Retry an action until it succeeds after a max number of try and with intervals.
 
 [Many other projects](https://npmjs.org/browse/depended/q) in npm use Q internally or provide Q promises.
