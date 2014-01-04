@@ -6,6 +6,8 @@
 
 [Basic Chaining Example](https://gist.github.com/2431341), showing how promises compose. Also illustrates `Q.nfcall` as an alternative to using deferreds when working with Node.
 
+[Simple Chaining Example](https://gist.github.com/jeffcogswell/8257755), briefly explains how chaining works.
+
 [Promises in a UI Context](https://gist.github.com/1604916), a somewhat extensive and complicated "real world" example from @domenic's work at Barnes & Noble.com. Includes some helper functions to create alert/confirm/prompt dialogs that communicate their results via promises; adapts jQuery Ajax promises; and shows how to intercept and "re-throw" rejections at system boundaries.
 
 [Using Array.reduce to make your own Q.all](https://gist.github.com/593065). This doesn’t work as well as Q.all or Q.allResolved, but I found it very instructive in discovering how promises can be composed.
