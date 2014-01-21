@@ -607,6 +607,10 @@ re-start with a clean slate.
 
 Returns whether the given value is a Q promise.
 
+### Q.isPromiseAlike(value)
+
+Returns whether the given value is a promise (i.e. it's an object with a `then` function).
+
 ### Q.promised(func)
 
 Creates a new version of `func` that accepts any combination of promise and
