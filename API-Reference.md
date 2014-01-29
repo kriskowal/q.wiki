@@ -214,7 +214,7 @@ but only after all the original promises have settled, i.e. become either
 fulfilled or rejected.
 
 This method is often used in its static form on arrays of promises, in order to
-executed a number of operations concurrently and be notified when they all
+execute a number of operations concurrently and be notified when they all
 finish, regardless of success or failure. For example:
 
 ```js
