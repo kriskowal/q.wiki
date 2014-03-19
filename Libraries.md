@@ -21,6 +21,8 @@ There are many libraries that consume or provide promises. Here is a list of som
     Animation library wrapping css3 transitions in promises
 -   [Qajax](https://github.com/gre/qajax) 
     A simple and pure `XMLHttpRequest` wrapper for ajax requests.
+-   [q-xhr](https://github.com/nathanboktae/q-xhr) 
+    A port of Angular's $http service that uses Q for ajax requests with all the features and more.
 -   [Qimage](https://github.com/gre/qimage) 
     A simple `Image` wrapper for loading images.
 -   [Qretry](https://github.com/gre/qretry) 
