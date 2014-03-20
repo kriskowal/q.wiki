@@ -22,7 +22,7 @@ There are many libraries that consume or provide promises. Here is a list of som
 -   [Qajax](https://github.com/gre/qajax) 
     A simple and pure `XMLHttpRequest` wrapper for ajax requests.
 -   [q-xhr](https://github.com/nathanboktae/q-xhr) 
-    A port of Angular's $http service that uses Q for ajax requests with all the features and more.
+    A port of Angular's [$http service](http://docs.angularjs.org/api/ng/service/$http) that uses Q for ajax requests with all the features and more.
 -   [Qimage](https://github.com/gre/qimage) 
     A simple `Image` wrapper for loading images.
 -   [Qretry](https://github.com/gre/qretry) 
