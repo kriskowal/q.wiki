@@ -552,7 +552,7 @@ This is an experimental tool for converting a generator function into a deferred
 function.  This has the potential of reducing nested callbacks in engines that
 support `yield`. See [the generators example][] for further information.
 
-[the generators example]: https://github.com/kriskowal/q/tree/master/examples/async-generators
+[the generators example]: https://github.com/kriskowal/q/tree/v1/examples/async-generators
 
 ### Q.spawn(generatorFunction)
 
