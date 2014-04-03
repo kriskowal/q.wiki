@@ -71,7 +71,8 @@ Exceptions thrown by `done` will have long stack traces, if
 exceptions will be delivered there instead of thrown in a future turn.
 
 *The Golden Rule of `done` vs. `then` usage is: either `return` your promise to
-someone else, or if the chain ends with you, call `done` to terminate it.*
+someone else, or if the chain ends with you, call `done` to terminate it. Terminating
+with `catch` is not sufficient because the catch handler may itself throw an error.*
 
 ### Promise-for-Object Methods
 
