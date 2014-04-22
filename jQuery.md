@@ -1,1 +1,3 @@
-### This page has been moved to https://github.com/kriskowal/q/wiki/Coming-from-jQuery
+### This page has been moved.
+
+[Coming from jQuery.](https://github.com/kriskowal/q/wiki/Coming-from-jQuery)
