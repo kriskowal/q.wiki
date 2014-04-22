@@ -11,7 +11,7 @@ design decisions which we outline here.
 
 jQuery's `then` does not handle exceptions thrown inside the handlers passed to
 `then`; instead, it lets them bubble, usually reaching `window.onerror`. Q, and
-Promises/A+ generally, instead maintains a strong correspondence: `return` means
+[Promises/A+](http://promises-aplus.github.io/promises-spec/) generally, instead maintains a strong correspondence: `return` means
 resolve the promise; `throw` means reject the promise. So code like this:
 
 ```js
