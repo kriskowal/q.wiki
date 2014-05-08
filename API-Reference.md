@@ -272,7 +272,7 @@ promise.timeout(10000).then(
   },
   function (err) {
     // will be called if the promise is rejected, or the 10 second timeout occurs
-    console.log(err);
+    console.log(err.message);
   }
 );
 ```
