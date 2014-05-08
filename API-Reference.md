@@ -264,6 +264,19 @@ Returns a promise that will have the same result as `promise`, except that if
 promise will be rejected with an `Error` with the given `message`. If `message`
 is not supplied, the message will be `"Timed out after " + ms + " ms"`.
 
+```js
+promise.timeout(10000).then(
+  function (result) {
+    // will be called if the promise resolves normally
+    console.log(result);
+  },
+  function (err) {
+    // will be called if the promise is rejected, or the 10 second timeout occurs
+    console.log(err);
+  }
+);
+```
+
 #### promise.delay(ms)
 
 Returns a promise that will have the same result as `promise`, but will only be
