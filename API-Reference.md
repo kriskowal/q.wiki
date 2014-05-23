@@ -405,7 +405,7 @@ concept, but without introducing another conceptual entity.
 If `resolver` throws an exception, the returned promise will be rejected with
 that thrown exception as the rejection reason.
 
-**note**: In the latest github, this method is called Q.Promise, but in the npm package version 0.9.7 (which is the latest npm package version at time of writing), the method is called Q.promise (lowercase vs uppercase p).
+**note**: In the latest github, this method is called Q.Promise, but if you are using the npm package version 0.9.7 or below, the method is called Q.promise (lowercase vs uppercase p).
 
 ## Interfacing with Node.js Callbacks
 
