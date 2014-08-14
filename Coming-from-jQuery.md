@@ -364,7 +364,7 @@ details on this see ["States and Fates"][states-and-fates].
             <td></td>
         </tr>
         <tr>
-            <td><code>resolveWith</code></td>
+            <td><code>notifyWith</code></td>
             <td>(none)</td>
             <td>Q does not allow the deferred to control the <code>this</code>
                 of the promise handlers.</td>
