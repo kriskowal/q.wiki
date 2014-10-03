@@ -27,5 +27,7 @@ There are many libraries that consume or provide promises. Here is a list of som
     A simple `Image` wrapper for loading images.
 -   [Qretry](https://github.com/gre/qretry) 
     Retry an action until it succeeds after a max number of try and with intervals.
+-   [redis-lock-q](https://github.com/pwmckenna/redis-lock-q)
+    Port of [redis-lock](https://github.com/errorception/redis-lock), which implements a locking primitive using redis in node.js.
 
 [Many other projects](https://npmjs.org/browse/depended/q) in npm use Q internally or provide Q promises.
