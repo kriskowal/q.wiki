@@ -33,7 +33,10 @@ A sugar method, equivalent to `promise.then(undefined, onRejected)`.
 
 #### promise.progress(onProgress)
 
+_Deprecated:_ `promise.observeEstimate` or a similar interface is due to replace this method in version 2. Progress does not compose well. https://github.com/kriskowal/gtor#progress-and-estimated-time-to-completion
+
 A sugar method, equivalent to `promise.then(undefined, undefined, onProgress)`.
+The `onProgress` handler receives values that were sent to this promise either from the `notify` method of the corresponding deferred, or from the promise that this promise became by virtue of being returned from a handler.
 
 #### promise.finally(callback)
 
@@ -256,6 +259,21 @@ A sugar method, equivalent to `promise.then(function () { return value; })`.
 _No Static Counterpart_
 
 A sugar method, equivalent to `promise.then(function () { throw reason; })`.
+
+#### promise.tap(onFulfilled)
+
+_Introduced in version 1.1.0 (November 2014)_
+
+Attaches a handler that will observe the value of the promise when it becomes fulfilled, returning a promise for that same value, perhaps deferred but not replaced by the promise returned by the `onFulfilled` handler.
+
+```js
+Q("Hello, World!")
+.delay(1000)
+.tap(console.log)
+.then(function (message) {
+    expect(message).toBe("Hello, World!");
+})
+```
 
 #### promise.timeout(ms, message)
 
