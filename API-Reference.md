@@ -206,8 +206,8 @@ execute a number of operations concurrently and be notified when they all
 succeed. For example:
 
 ```js
-Q.all([saveToDisk(), saveToCloud()]).done(function () {
-    console.log("Data saved!");
+Q.all([getFromDisk(), getFromCloud()]).done(function (values) {
+    assert(values[0] === values[1]); // values[0] is fromDisk and values[1] is fromCloud
 });
 ```
 
