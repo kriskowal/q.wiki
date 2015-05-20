@@ -58,7 +58,7 @@ return Q(jQuery.ajax({
 });
 
 // Similar to jQuery's "complete" callback: return "xhr" regardless of success or failure
-return Q.promise(function (resolve) {
+return Q.promise(function (resolve, reject) {
     jQuery.ajax({
         url: "foobar.html",
         type: "GET"
@@ -67,7 +67,7 @@ return Q.promise(function (resolve) {
         resolve(jqXHR);
     }, function (jqXHR, textStatus, errorThrown) {
         delete jqXHR.then; // treat xhr as a non-promise
-        resolve(jqXHR);
+        reject(jqXHR);
     });
 });
 ```
