@@ -400,8 +400,9 @@ progress with that value. That is, any `onProgress` handlers registered with
 `promise` or promises derived from `promise` will be called with the progress
 value.
 
+### Q object
 
-### Q(value)
+#### Q(value)
 
 If `value` is a Q promise, returns the promise.
 
@@ -409,11 +410,11 @@ If `value` is a promise from another library it is coerced into a Q promise (whe
 
 If `value` is not a promise, returns a promise that is fulfilled with `value`.
 
-### Q.reject(reason)
+#### Q.reject(reason)
 
 Returns a promise that is rejected with `reason`.
 
-### Q.Promise(resolver)
+#### Q.Promise(resolver)
 
 Synchronously calls `resolver(resolve, reject, notify)` and returns a promise
 whose state is controlled by the functions passed to `resolver`. This is an
@@ -425,7 +426,7 @@ that thrown exception as the rejection reason.
 
 **note**: In the latest github, this method is called Q.Promise, but if you are using the npm package version 0.9.7 or below, the method is called Q.promise (lowercase vs uppercase p).
 
-## Interfacing with Node.js Callbacks
+### Interfacing with Node.js Callbacks
 
 Q provides a number of functions for interfacing with Node.js style
 `(err, result)` callback APIs.
@@ -441,7 +442,7 @@ array as the promise's fulfillment value when doing the translation.
 
 [cpef]: http://nodejs.org/api/child_process.html#child_process_child_process_execfile_file_args_options_callback
 
-### Q.nfbind(nodeFunc, ...args)
+#### Q.nfbind(nodeFunc, ...args)
 
 _Alias_: `Q.denodeify`
 
@@ -467,7 +468,7 @@ var findKitties = Q.nfbind(Kitty.find.bind(Kitty));
 
 The better strategy for methods would be to use `Q.nbind`, as shown below.
 
-### Q.nbind(nodeMethod, thisArg, ...args)
+#### Q.nbind(nodeMethod, thisArg, ...args)
 
 Creates a promise-returning function from a Node.js-style method, optionally
 binding it with the given variadic arguments. An example:
@@ -481,7 +482,7 @@ findKitties({ cute: true }).done(function (theKitties) {
 });
 ```
 
-### Q.nfapply(nodeFunc, args)
+#### Q.nfapply(nodeFunc, args)
 
 Calls a Node.js-style function with the given array of arguments, returning a
 promise that is fulfilled if the Node.js function calls back with a result, or
@@ -505,7 +506,7 @@ Q.nfapply(redisClient.get.bind(redisClient), ["user:1:id"]).done(function (user)
 
 The better strategy for methods would be to use `Q.npost`, as shown below.
 
-### Q.nfcall(func, ...args)
+#### Q.nfcall(func, ...args)
 
 Calls a Node.js-style function with the given variadic arguments, returning a
 promise that is fulfilled if the Node.js function calls back with a result, or
@@ -520,7 +521,7 @@ Q.nfcall(FS.readFile, "foo.txt", "utf-8").done(function (text) {
 The same warning about functions vs. methods applies for `nfcall` as it does for
 `nfapply`. In this case, the better strategy would be to use `Q.ninvoke`.
 
-### Q.npost(object, methodName, args)
+#### Q.npost(object, methodName, args)
 
 _Deprecated Alias_: `Q.nmapply`
 
@@ -533,7 +534,7 @@ Q.npost(redisClient, "get", ["user:1:id"]).done(function (user) {
 });
 ```
 
-### Q.ninvoke(object, methodName, ...args)
+#### Q.ninvoke(object, methodName, ...args)
 
 _Alias:_ `Q.nsend`
 
@@ -548,7 +549,7 @@ Q.ninvoke(redisClient, "get", "user:1:id").done(function (user) {
 });
 ```
 
-### promise.nodeify(callback)
+#### promise.nodeify(callback)
 
 If `callback` is a function, assumes it's a Node.js-style callback, and calls it
 as either `callback(rejectionReason)` when/if `promise` becomes rejected, or
@@ -568,17 +569,17 @@ function createUser(userName, userData, callback) {
 }
 ```
 
-### deferred.makeNodeResolver()
+#### deferred.makeNodeResolver()
 
 Returns a function suitable for passing to a Node.js API. That is, it has a
 signature `(err, result)` and will reject `deferred.promise` with `err` if
 `err` is given, or fulfill it with `result` if that is given.
 
-## Generators
+### Generators
 
 _This functionality is experimental._
 
-### Q.async(generatorFunction)
+#### Q.async(generatorFunction)
 
 This is an experimental tool for converting a generator function into a deferred
 function.  This has the potential of reducing nested callbacks in engines that
@@ -586,7 +587,7 @@ support `yield`. See [the generators example][] for further information.
 
 [the generators example]: https://github.com/kriskowal/q/tree/v1/examples/async-generators
 
-### Q.spawn(generatorFunction)
+#### Q.spawn(generatorFunction)
 
 This immediately runs a generator function, and forwards any uncaught errors to
 `Q.onerror`. An uncaught error is deemed to occur if the function returns a
@@ -602,16 +603,16 @@ Q.spawn(function* () {
 });
 ```
 
-## Error Handling and Tracking
+### Error Handling and Tracking
 
-### Q.onerror
+#### Q.onerror
 
 A settable property that will intercept any uncaught errors that would otherwise
 be thrown in the next tick of the event loop, usually as a result of `done`.
 Can be useful for getting the full stack trace of an error in browsers, which is
 not usually possible with `window.onerror`.
 
-### Q.getUnhandledReasons()
+#### Q.getUnhandledReasons()
 
 Gets an array of reasons belonging to rejected promises that currently have not
 been handled, i.e. no `onRejected` callbacks have been called for them, they
@@ -620,30 +621,30 @@ errors, so this array should be empty except possibly at times when you are
 passing a rejected promise around asynchronously so that someone can handle the
 rejection later.
 
-### Q.stopUnhandledRejectionTracking()
+#### Q.stopUnhandledRejectionTracking()
 
 Turns off unhandled rejection tracking, which provides a slight efficiency
 boost if you don't find that debug information helpful. It also prevents Q from
 printing any unhandled rejection reasons upon process exit in Node.js.
 
-### Q.resetUnhandledRejections()
+#### Q.resetUnhandledRejections()
 
 Resets Q's internal tracking of unhandled rejections, but keeps unhandled
 rejection tracking on. This method is exposed mainly for testing and diagnostic
 purposes, where you may have accumulated some unhandled rejections but want to
 re-start with a clean slate.
 
-## Other
+### Other
 
-### Q.isPromise(value)
+#### Q.isPromise(value)
 
 Returns whether the given value is a Q promise.
 
-### Q.isPromiseAlike(value)
+#### Q.isPromiseAlike(value)
 
 Returns whether the given value is a promise (i.e. it's an object with a `then` function).
 
-### Q.promised(func)
+#### Q.promised(func)
 
 Creates a new version of `func` that accepts any combination of promise and
 non-promise values, converting them to their fulfillment values before calling
@@ -655,21 +656,21 @@ This can be useful for creating functions that accept either promises or
 non-promise values, and for ensuring that the function always returns a promise
 even in the face of unintentional thrown exceptions.
 
-### Q.longStackSupport
+#### Q.longStackSupport
 
 A settable property that lets you turn on long stack trace support. If turned
 on, "stack jumps" will be tracked across asynchronous promise operations, so
 that if an uncaught error is thrown by `done` or a rejection reason's `stack`
 property is inspected in a rejection callback, a long stack trace is produced.
 
-## Custom Messaging API (Advanced)
+### Custom Messaging API (Advanced)
 
 The `Q` promise constructor establishes the basic API for performing operations
 on objects: "get", "put", "del", "post", "apply", and "keys". This set of
 "operators" can be extended by creating promises that respond to messages with
 other operator names, and by sending corresponding messages to those promises.
 
-### promise.dispatch(operator, args)
+#### promise.dispatch(operator, args)
 
 Sends an arbitrary message to a promise, with the given array of arguments.
 
