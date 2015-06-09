@@ -1,6 +1,6 @@
 There are many libraries that consume or provide promises. Here is a list of some of the more popular ones.  Feel free to add to this list, providing a link and a short description.
 
--   [Process.js](http://processjs.jakubkowalczyk.pl/)
+-   [Process.js](http://github.com/jakubkowalczyk-pl/Process.js)
     Multithreaded queue for JavaScript.
 -   [Capsela](http://snapclub2014.github.io/)
     A promise-based, high-level Node.js web application framework built for testability.
