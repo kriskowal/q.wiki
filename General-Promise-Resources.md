@@ -13,8 +13,9 @@
 - [promisejs.org's Introduction page](http://www.promisejs.org/intro/) shows the very basics of using promises.
 - ["You're Missing the Point of Promises"](http://domenic.me/2012/10/14/youre-missing-the-point-of-promises/) emphasizes the parallel between sequential synchronous code and promise-based asynchronous code.
 - [Promises in Node.js with Q – An Alternative to Callbacks](http://blog.strongloop.com/promises-in-node-js-with-q-an-alternative-to-callbacks/) ([medium version](https://medium.com/p/22164f4d89e8)) in-depth dive into promises (as defined by Promises/A+)
-- [How-to Compose Node.js Promises with Q](http://blog.strongloop.com/how-to-compose-node-js-promises-with-q/)   ([medium version](https://medium.com/p/6c06dc12b88b))functional programming techniques applied to promises (continuation of above article)
+- [How-to Compose Node.js Promises with Q](http://blog.strongloop.com/how-to-compose-node-js-promises-with-q/) ([medium version](https://medium.com/p/6c06dc12b88b)) functional programming techniques applied to promises (continuation of above article)
 - [JavaScript Promises: There and back again](http://www.html5rocks.com/en/tutorials/es6/promises/) gives an introduction to the promise API introduced in ES6
+- [We have a problem with promises](http://pouchdb.com/2015/05/18/we-have-a-problem-with-promises.html) explains many common mistakes and misunderstandings
 
 ## Podcasts
 
