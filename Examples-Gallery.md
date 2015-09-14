@@ -36,4 +36,4 @@
 
 [MapReduce example](https://gist.github.com/cpdean/8659630) - Using Q.all to merge the results of an arbitrary number of promises together.  One promise generates rows of data to be worked on concurrently, a second promise simulates additional work per row, and Q.all combines them at the end.
 
-[Some basic examples] (https://gist.github.com/jpsoroulas/62668ade41e981a4d7a5) based on scenarios described at [Q documentation] (http://documentup.com/kriskowal/q/).
+[Examples] (https://gist.github.com/jpsoroulas/62668ade41e981a4d7a5) based on scenarios described at [Q documentation] (http://documentup.com/kriskowal/q/).
