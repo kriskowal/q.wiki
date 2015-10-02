@@ -1,5 +1,3 @@
-## Plugin loading
-
 Plugin integration is designed to be as simple as possible. Shops are to insert a few lines of HTML that they are not supposed to ever update. These lines are essentially the `<script />` tag for the `loader.js` file - a plugin loader - and plugin configuration, such as shop ID and shoe ID.
 
 ### Plugin loader and dependencies
