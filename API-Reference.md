@@ -595,7 +595,7 @@ rejected promise. Note that this automatically occurs if the generator function
 throws an error, e.g. by `yield`ing on a promise that becomes rejected without surrounding that code with a `try`/`catch`:
 
 ```js
-Q.spawn(function* () {
+Q.spawn(function () {
     // If `createUser` returns a rejected promise, the rejection reason will
     // reach `Q.onerror`.
     var user = yield createUser();
