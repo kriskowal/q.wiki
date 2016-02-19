@@ -1,9 +1,7 @@
-'''
 Handle a list of user-changed records that simulates doing some work on the data before saving:
 
 * Calculating a value based on the user-submitted data
 * Causing a change in a record the user didn't modify
-```
 
 	<button id="eg3">Change the data!</button>
 	<script>
