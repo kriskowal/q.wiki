@@ -3,8 +3,8 @@ Handle a list of user-changed records that simulates doing some work on the data
 * Calculating a value based on the user-submitted data
 * Causing a change in a record the user didn't modify
 
-	<button id="eg3">Change the data!</button>
-	<script>
+	&lt;button id="eg3">Change the data!&lt;/button>
+	&lt;script>
 		// The silly user changed some numbers!!!
 		function fake_user_changing_data(){
 			var raw_record_list = [];
@@ -105,4 +105,4 @@ Handle a list of user-changed records that simulates doing some work on the data
 		$('#eg3').on( 'click', function() {
 			fake_user_changing_data();
 		} );
-	</script>  
+	&lt;/script>  
