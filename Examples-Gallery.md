@@ -37,3 +37,5 @@
 [MapReduce example](https://gist.github.com/cpdean/8659630) - Using Q.all to merge the results of an arbitrary number of promises together.  One promise generates rows of data to be worked on concurrently, a second promise simulates additional work per row, and Q.all combines them at the end.
 
 [Examples] (https://gist.github.com/jpsoroulas/62668ade41e981a4d7a5) based on scenarios described at Q documentation.
+
+[Accessing jQuery error information when using Q](https://gist.github.com/jhorneman/0dbdd87ef50a4a41c730fd7ebb39cdfb) - How to access all of jQuery's AJAX error information when something goes wrong.
