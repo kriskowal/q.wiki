@@ -51,7 +51,9 @@ key from an object.
 `finally` returns a promise, which will become resolved with the same
 fulfillment value or rejection reason as `promise`. However, if `callback`
 returns a promise, the resolution of the returned promise will be delayed until
-the promise returned from `callback` is finished.
+the promise returned from `callback` is finished. Furthermore, if the returned
+promise rejects, that rejection will be passed down the chain instead of the
+previous result.
 
 #### promise.done(onFulfilled, onRejected, onProgress)
 
