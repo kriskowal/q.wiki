@@ -300,7 +300,7 @@ promise.timeout(10000).then(
 #### promise.delay(ms)
 
 Returns a promise that will have the same result as `promise`, but will only be
-fulfilled or rejected after at least `ms` milliseconds have passed.
+fulfilled after at least `ms` milliseconds have passed. If `promise` is rejected, the resulting promise will be rejected immediately.
 
 #### Q.delay(ms)
 
